@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# Lovable export snapshot (large, only needed once)
+givc-lovable-snapshot.json
+_lovable_snapshot/

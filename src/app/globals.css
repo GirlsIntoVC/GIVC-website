@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
+/* Design tokens migrated from the Lovable prototype */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+  --cream: #fff5fa;
+  --soft: #fec2d6;
+  --navy: #171d3a;
+  --hot: #f172a1;
+  --background: var(--cream);
+  --foreground: var(--navy);
 }
 
 @theme inline {
+  --color-cream: var(--cream);
+  --color-soft: var(--soft);
+  --color-navy: var(--navy);
+  --color-hot: var(--hot);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --shadow-glow: 0 10px 40px -10px color-mix(in oklab, var(--hot) 45%, transparent);
+  --shadow-glow-lg: 0 20px 60px -12px color-mix(in oklab, var(--hot) 60%, transparent);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: 40s linear infinite marquee; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
