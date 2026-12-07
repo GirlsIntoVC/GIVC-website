@@ -1,53 +1,47 @@
 import { getSocialFeed } from "@/lib/social";
-import { InstagramIcon } from "@/components/icons";
 import { InstagramEmbed } from "./InstagramEmbed";
+import { StoryRail } from "./StoryRail";
 
 export async function ChapterSocial() {
   const feed = await getSocialFeed();
   return (
     <>
-      {/* Story rings: real story images when the API gives them (24h only), otherwise a link to the profile */}
-      <div className="mt-8 flex gap-5 overflow-x-auto pb-2">
-        {feed.stories.map((s) => (
-          <a key={s.id} href={`https://www.instagram.com/${s.handle}/`} target="_blank" rel="noopener noreferrer" className="flex w-20 shrink-0 flex-col items-center gap-2 text-center">
-            <span className="rounded-full bg-gradient-to-tr from-amber-400 via-hot to-fuchsia-600 p-[3px]">
+      {feed.source === "demo" && (
+        <p className="mt-4 inline-block rounded-md border-2 border-dashed border-[#d97706] bg-[#fef3c7] px-3 py-1.5 text-xs font-semibold text-[#78350f]">
+          DEMO: sample stories and posts until chapters connect their Instagram accounts
+        </p>
+      )}
+      <StoryRail accounts={feed.accounts} />
+
+      <h3 className="mt-12 font-display text-2xl text-navy">Latest posts</h3>
+      {feed.posts.some((p) => p.mediaUrl) ? (
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          {feed.posts.map((p) => (
+            <a key={p.id} href={p.permalink} target="_blank" rel="noopener noreferrer" className="group relative block aspect-square overflow-hidden rounded-md bg-soft">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.mediaUrl} alt={`${s.chapter} story`} className="h-16 w-16 rounded-full border-2 border-white object-cover" />
-            </span>
-            <span className="line-clamp-1 text-xs font-medium text-navy">{s.chapter}</span>
-          </a>
-        ))}
-        {feed.storyLinks
-          .filter((l) => !feed.stories.some((s) => s.handle === l.handle))
-          .map((l) => (
-            <a key={l.handle} href={`https://www.instagram.com/${l.handle}/`} target="_blank" rel="noopener noreferrer" className="flex w-20 shrink-0 flex-col items-center gap-2 text-center" title={`@${l.handle} on Instagram`}>
-              <span className="rounded-full bg-gradient-to-tr from-amber-400 via-hot to-fuchsia-600 p-[3px]">
-                <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-white bg-soft text-hot">
-                  <InstagramIcon className="h-6 w-6" />
-                </span>
+              <img src={p.mediaUrl} alt={p.caption ? p.caption.slice(0, 120) : `Post by @${p.handle}`} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-xs font-semibold text-white opacity-0 transition group-hover:opacity-100">
+                @{p.handle}
               </span>
-              <span className="line-clamp-1 text-xs font-medium text-navy">{l.chapter}</span>
             </a>
           ))}
-      </div>
-
-      <div className="mt-8 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {feed.posts.map((p) => (
-          <div key={p.id}>
-            <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-hot">{p.chapter}</div>
-            <InstagramEmbed url={p.permalink} />
-          </div>
-        ))}
-      </div>
+        </div>
+      ) : (
+        <div className="mt-5 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {feed.posts.map((p) => (
+            <InstagramEmbed key={p.id} url={p.permalink} />
+          ))}
+        </div>
+      )}
     </>
   );
 }
 
 export function ChapterSocialSkeleton() {
   return (
-    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="h-96 animate-pulse rounded-2xl bg-soft/60" />
+    <div className="mt-8 flex gap-5">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <div key={i} className="h-[72px] w-[72px] animate-pulse rounded-full bg-soft/60" />
       ))}
     </div>
   );

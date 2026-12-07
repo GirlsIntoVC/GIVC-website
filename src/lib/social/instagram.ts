@@ -2,21 +2,34 @@ import "server-only";
 import type { SocialPost, SocialStory } from "./types";
 
 /**
- * OPTIONAL automatic feed via the official Instagram API (Instagram Login).
+ * Automatic chapter feeds from the official Instagram API. No AI involved:
+ * the server calls Instagram on a cache timer (see getSocialFeed) and the page
+ * re-renders with whatever is new.
  *
- * Each chapter account must be an Instagram Professional (Business/Creator)
- * account that has authorized our Meta app, giving a long-lived token
- * (valid 60 days; refresh with GET /refresh_access_token before it expires).
+ * Each chapter account must be an Instagram Professional (Business or Creator)
+ * account and connect once to the GIVC Meta app. Two ways, set per account:
  *
- * Env: INSTAGRAM_ACCOUNTS = JSON array, e.g.
- *   [{"chapter":"Boston","handle":"givc.boston","token":"IGAA..."}]
+ *  - api "facebook" (recommended, needed for stories): Instagram API with
+ *    Facebook Login. Account linked to a Facebook Page. Needs igUserId and a
+ *    long-lived token with instagram_basic + pages_read_engagement.
+ *    Stories: GET graph.facebook.com/{ig-user-id}/stories
+ *  - api "instagram" (default): Instagram API with Instagram Login. No Facebook
+ *    Page needed. Posts work; stories are tried but may not be returned.
  *
- * Stories: the API only returns a story while it is live (24h) and only to the
- * account's own token. There is no official story embed, so we render the
- * image ourselves and link to the profile.
+ * Env INSTAGRAM_ACCOUNTS = JSON array, e.g.
+ *   [{"chapter":"Duke University","handle":"girlsintovc.duke","api":"facebook","igUserId":"1784...","token":"EAAG..."}]
+ * Tokens last about 60 days; refresh them before they expire.
  */
-type Account = { chapter: string; handle: string; token: string };
-const GRAPH = "https://graph.instagram.com/v23.0";
+export type Account = { chapter: string; handle: string; token: string; api?: "instagram" | "facebook"; igUserId?: string };
+
+const VERSION = process.env.INSTAGRAM_API_VERSION || "v23.0";
+
+function base(acc: Account) {
+  return acc.api === "facebook" && acc.igUserId
+    ? `https://graph.facebook.com/${VERSION}/${acc.igUserId}`
+    : `https://graph.instagram.com/${VERSION}/me`;
+}
+const tok = (acc: Account) => `access_token=${encodeURIComponent(acc.token)}`;
 
 export function instagramAccounts(): Account[] {
   try {
@@ -30,9 +43,15 @@ export function instagramAccounts(): Account[] {
 
 type IgMedia = { id: string; caption?: string; media_type: string; media_url?: string; thumbnail_url?: string; permalink: string; timestamp: string };
 
-export async function fetchAccountMedia(acc: Account, limit = 4): Promise<SocialPost[]> {
+export async function fetchProfilePicture(acc: Account): Promise<string | undefined> {
+  const res = await fetch(`${base(acc)}?fields=profile_picture_url&${tok(acc)}`);
+  if (!res.ok) return undefined;
+  return ((await res.json()) as { profile_picture_url?: string }).profile_picture_url;
+}
+
+export async function fetchAccountMedia(acc: Account, limit = 6): Promise<SocialPost[]> {
   const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
-  const res = await fetch(`${GRAPH}/me/media?fields=${fields}&limit=${limit}&access_token=${encodeURIComponent(acc.token)}`);
+  const res = await fetch(`${base(acc)}/media?fields=${fields}&limit=${limit}&${tok(acc)}`);
   if (!res.ok) throw new Error(`Instagram media ${acc.handle}: ${res.status}`);
   const { data } = (await res.json()) as { data: IgMedia[] };
   return data.map((m) => ({
@@ -48,14 +67,8 @@ export async function fetchAccountMedia(acc: Account, limit = 4): Promise<Social
 }
 
 export async function fetchAccountStories(acc: Account): Promise<SocialStory[]> {
-  const res = await fetch(`${GRAPH}/me/stories?fields=id,media_type,media_url,thumbnail_url,timestamp&access_token=${encodeURIComponent(acc.token)}`);
-  if (!res.ok) return []; // not available for every account type; fail soft
+  const res = await fetch(`${base(acc)}/stories?fields=id,media_type,media_url,thumbnail_url,timestamp&${tok(acc)}`);
+  if (!res.ok) return []; // fail soft: grey ring
   const { data } = (await res.json()) as { data: IgMedia[] };
-  return data.map((s) => ({
-    id: s.id,
-    chapter: acc.chapter,
-    handle: acc.handle,
-    mediaUrl: s.media_type === "VIDEO" ? s.thumbnail_url : s.media_url,
-    timestamp: s.timestamp,
-  }));
+  return data.map((s) => ({ id: s.id, mediaUrl: s.media_type === "VIDEO" ? s.thumbnail_url : s.media_url, timestamp: s.timestamp }));
 }

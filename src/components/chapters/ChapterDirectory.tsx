@@ -53,18 +53,18 @@ export function ChapterDirectory() {
         </div>
       </div>
       {results.length === 0 ? (
-        <p className="mt-10 rounded-2xl bg-white p-8 text-center text-navy/80 shadow-sm">
+        <p className="mt-10 rounded-lg bg-white p-8 text-center text-navy/80 shadow-sm">
           We don&apos;t have a chapter at your school yet. Interested in starting one? See the Chapter FAQ below or email{" "}
           <a href="mailto:team@girlsintovc.com" className="font-semibold text-hot underline underline-offset-2">team@girlsintovc.com</a>.
         </p>
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((c) => (
-            <article key={c.name} className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
+            <article key={c.name} className="flex items-center gap-4 rounded-xl border border-navy/10 bg-white p-5">
               {c.logoUrl ? (
-                <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-cream p-2">
+                <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.logoUrl} alt={`${c.name} logo`} className="max-h-full max-w-full object-contain" />
+                  <img src={c.logoUrl} alt={`${c.name} logo`} loading="lazy" className="max-h-full max-w-full object-contain" />
                 </div>
               ) : (
                 <div aria-hidden className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-soft font-display text-lg text-navy">{schoolInitials(c.name)}</div>
@@ -79,8 +79,9 @@ export function ChapterDirectory() {
                     </a>
                   )}
                   {c.instagram && (
-                    <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} chapter on Instagram`} className="text-hot hover:text-navy">
+                    <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} chapter on Instagram`} className="inline-flex items-center gap-1 text-sm text-hot hover:text-navy">
                       <InstagramIcon className="h-4 w-4" />
+                      <span>@{c.instagram}</span>
                     </a>
                   )}
                 </div>

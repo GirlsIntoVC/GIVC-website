@@ -12,6 +12,10 @@ export const heroSlides = [
   { src: "/assets/DSC09340.jpg", alt: "Four panelists speaking at a Girls Into VC event" },
   { src: "/assets/DSC09239.jpg", alt: "Girls Into VC volunteers at the event welcome table" },
   { src: "/assets/DSC09573.jpg", alt: "Members holding a Girls Into VC photo blanket" },
+  // Added Dec 2026 (new event photos from nadia)
+  { src: "/assets/DSC08519.jpg", alt: "Six women investors on a Girls Into VC panel" },
+  { src: "/assets/DSC06924.jpg", alt: "Julie Wainwright introduced as keynote speaker at the Girls Into VC Summit" },
+  { src: "/assets/DSC06842.jpg", alt: "The Girls Into VC team at the event backdrop with pink balloons" },
 ];
 
 export type LogoItem = { label: string; src?: string; scale?: number };
@@ -41,23 +45,26 @@ export const press: LogoItem[] = [
 
 export type Stat = { value: number; suffix: string; label: string };
 
+// Source: GIVC org report (Canva, Dec 2026), "The Problem" page.
 export const gapStats: Stat[] = [
-  { value: 2, suffix: "%", label: "Women VCs" },
-  { value: 9, suffix: "%", label: "Female founders funded" },
-  { value: 7, suffix: "%", label: "Board seats" },
-  { value: 8, suffix: "%", label: "Firm partners" },
+  { value: 12, suffix: "%", label: "Of VCs are women" },
+  { value: 11, suffix: "%", label: "Of firm partners are women" },
+  { value: 7, suffix: "%", label: "Of board seats are held by women" },
+  { value: 2.4, suffix: "%", label: "Of VC dollars go to female-founded startups" },
 ];
 
+// Source: GIVC org report (Canva, Dec 2026), "Our Impact" page.
 export const impactStats: Stat[] = [
-  { value: 6, suffix: "", label: "Continents" },
-  { value: 33, suffix: "+", label: "Campus chapters" },
-  { value: 75, suffix: "", label: "Countries" },
   { value: 10000, suffix: "+", label: "Members" },
+  { value: 75, suffix: "+", label: "Countries" },
+  { value: 460, suffix: "+", label: "Program alumni" },
+  { value: 1150, suffix: "+", label: "Event attendees" },
 ];
 
+// Source: GIVC org report (Canva, Dec 2026), "About" page.
 export const aboutParagraphs = [
-  "Girls Into VC is the first organization dedicated to closing the gender gap in venture capital while empowering the next generation of female leaders transforming the industry.",
-  "By providing educational resources, mentorship opportunities, and hands-on experiences, we are building a global community driving diversity and innovation in entrepreneurship.",
+  "Girls Into VC is the first nonprofit dedicated to empowering the next generation of female venture capitalists and women-led startups.",
+  "Since December 2022, we have helped young women find venture early, learn it hands-on, and get hired, while supporting female founders and a growing alumni community.",
 ];
 
 export type Leader = { name: string; role: string; shortBio: string; photo: string; bio: string };
@@ -73,24 +80,25 @@ export const leaders: Leader[] = [
     bio: "Isabella Mandis is a Harvard undergraduate and the founder and CEO of Girls Into VC, the first global organization dedicated to empowering the next generation of female venture capitalists. She has built a community of over 8,000 members spanning 60 countries and six continents. With a passion for entrepreneurship from a young age, Isabella has interned at over 10 startups, gaining hands-on experience in scaling businesses and driving innovation. She also conducted academic research that resulted in the development of an algorithm to reduce racial and gender bias in machine learning, published in a peer-reviewed journal. In addition, Isabella is a Kleiner Perkins Fellow, an NEA Fellow, and a Roberts Family Fellow at Harvard Business School. She was also listed as the youngest member on Forbes 30 Under 30 Boston.",
   },
   {
-    name: "Sarah Phillips",
+    name: "Suhani Pandya",
     role: "CEO",
     shortBio:
-      "CEO of Girls Into VC and a Princeton junior who started as founder of the Princeton chapter. Previously at AEI | HorizonX, Instacart, and Teva, and incoming at Insight Partners.",
-    photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80",
-    bio: "Hi, I'm Sarah Phillips, CEO of Girls Into VC and a junior at Princeton University. My Girls Into VC journey began in 2023 as founder of the Princeton chapter, inspired by Isabella Mandis's story and determined to help more women access venture capital early in our careers. What started as a women's business empowerment effort for Princeton students led me to serve as COO and now CEO of this multifaceted, international organization. Along the way, I've had the opportunity to work across the venture and startup industries at AEI | HorizonX, Instacart, and Teva Pharmaceuticals, and I'm excited to be incoming at Insight Partners. What drives me is our mission: to support the next generation of female founders and investors with game-changing access, mentorship, and community. At Girls Into VC, we understand that people are our greatest asset. Leading by example and inclusivity, we're broadening and deepening the venture human capital ecosystem together.",
+      "CEO of Girls Into VC and a Wharton student, with experience across startups, private equity, and growth equity.",
+    photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80",
+    bio: "I'm Suhani Pandya, CEO of Girls Into VC and a student at the Wharton School. My journey with Girls Into VC began nearly three years ago when I cold-emailed Isabella after coming across her mission to make VC accessible. What started as curiosity grew into a passion for expanding access to the industry for others like me. Since then, I've had the opportunity to contribute across many parts of the GIVC ecosystem, from supporting the fellowship to helping scale programs globally. I love the mission and the community, and ultimately, it's what's given me confidence in my current career pursuits. Thus, I want to give back to this organization for all that it has given me. I bring a breadth of experience across startups, private equity, and incoming growth equity. I am passionate about supporting girls curious about VC and hope to bring the same energy, guidance, and encouragement that once helped me navigate my own path into the industry.",
   },
   {
-    name: "Suhani Pandya",
-    role: "COO",
+    name: "Sarah Phillips",
+    // GUESS: nadia confirmed Suhani is now CEO (Dec 2026). Sarah's current role is unconfirmed.
+    role: "Former CEO",
     shortBio:
-      "COO of Girls Into VC and an incoming Wharton student, with experience across startups, private equity, and growth equity.",
-    photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80",
-    bio: "I'm Suhani Pandya, COO at Girls Into VC and an incoming student at the Wharton School. My journey with Girls Into VC began nearly three years ago when I cold-emailed Isabella after coming across her mission to make VC accessible. What started as curiosity grew into a passion for expanding access to the industry for others like me. Since then, I've had the opportunity to contribute across many parts of the GIVC ecosystem, from supporting the fellowship to helping scale programs globally. I love the mission and the community, and ultimately, it's what's given me confidence in my current career pursuits. Thus, I want to give back to this organization for all that it has given me. I bring a breadth of experience across startups, private equity, and incoming growth equity. I am passionate about supporting girls curious about VC and hope to bring the same energy, guidance, and encouragement that once helped me navigate my own path into the industry.",
+      "Former CEO of Girls Into VC and a Princeton student who started as founder of the Princeton chapter. Previously at AEI | HorizonX, Instacart, and Teva, and incoming at Insight Partners.",
+    photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80",
+    bio: "Hi, I'm Sarah Phillips, former CEO of Girls Into VC and a student at Princeton University. My Girls Into VC journey began in 2023 as founder of the Princeton chapter, inspired by Isabella Mandis's story and determined to help more women access venture capital early in our careers. What started as a women's business empowerment effort for Princeton students led me to serve as COO and then CEO of this multifaceted, international organization. Along the way, I've had the opportunity to work across the venture and startup industries at AEI | HorizonX, Instacart, and Teva Pharmaceuticals, and I'm excited to be incoming at Insight Partners. What drives me is our mission: to support the next generation of female founders and investors with game-changing access, mentorship, and community. At Girls Into VC, we understand that people are our greatest asset. Leading by example and inclusivity, we're broadening and deepening the venture human capital ecosystem together.",
   },
 ];
 
-export const homeLeaders = ["Isabella Mandis", "Sarah Phillips"];
+export const homeLeaders = ["Isabella Mandis", "Suhani Pandya"];
 
 export type Testimonial = { quote: string; name: string; initials: string; role: string };
 
@@ -102,14 +110,45 @@ export const testimonials: Testimonial[] = [
   { quote: "The Girls Into VC Fellowship served as a launchpad for my interest and career exploration in venture capital. From industry expert speakers to a rigorous curriculum, the fellowship provided invaluable insights and practical skills to succeed in this field.", name: "Alison Lee", initials: "AL", role: "Student at Harvard University" },
 ];
 
-export type Program = { slug: string; name: string; desc: string };
+// Source: GIVC org report (Canva, Dec 2026). Mentorship is listed there under Community.
+export type Program = { slug: string; name: string; desc: string; bestFor: string; youDo: string };
 
 export const programs: Program[] = [
-  { slug: "fellowship", name: "Fellowship", desc: "The 10-week fellowship program equips you with skills to thrive in venture capital through expert-led sessions, projects, and a comprehensive guidebook. It's the perfect launchpad for your VC career." },
-  { slug: "chapters", name: "Chapters", desc: "Campus chapters bring Girls Into VC to your school, building local communities and hosting events to empower members. Join or start a chapter to make a meaningful impact in your community." },
-  { slug: "externship", name: "Externship", desc: "The externship program offers hands-on experience by partnering with female-led startups on impactful projects. Build practical skills while gaining insights into the startup and VC ecosystem." },
-  { slug: "scout-program", name: "Scout Program", desc: "As part of the scout program, you'll identify promising startups and connect female founders with investors. This provides real-world sourcing experience and exposure to venture capital." },
-  { slug: "mentorship", name: "Mentorship", desc: "Our mentorship program connects you with experienced venture capitalists for one-on-one guidance." },
+  {
+    slug: "fellowship",
+    name: "Fellowship",
+    desc: "The first educational VC program built for young women. Over 10 weeks, fellows hear from guest speakers, work through a 150-page guidebook, run an investment simulation, and finish with a project such as a pitch deck, investment thesis, or startup analysis. 140+ alumni from 50+ schools across 6 cohorts.",
+    bestFor: "You are new to VC and want a structured start.",
+    youDo: "10 weeks of speakers, the guidebook, an investment simulation, and a final project.",
+  },
+  {
+    slug: "chapters",
+    name: "Chapters",
+    desc: "Student-led chapters bring Girls Into VC to campus with events, speakers, and programming. Columbia's chapter drew 116 applications for 44 spots, Swarthmore's built a Venture Scout Mentorship program, and USC's partnered with TroyLabs. High School Chapters start with a 5-week leader fellowship and now reach 14 high schools. 700+ chapter alumni.",
+    bestFor: "You want to build a VC community at your school.",
+    youDo: "Join your school's chapter, or lead one. Lead applications open in set windows.",
+  },
+  {
+    slug: "externship",
+    name: "Externships",
+    desc: "Short, intensive placements in two tracks. In the Startup Externship you do research, marketing, and customer discovery for an early-stage startup (34 externs across 16 startups so far). In the VC Externship you work on due diligence, sourcing reports, comps, and investment briefs at a venture firm (17 externs across 11 firms).",
+    bestFor: "You learn by doing and want real work on your resume.",
+    youDo: "A Startup Externship or a VC Externship placement.",
+  },
+  {
+    slug: "venture-research",
+    name: "Venture Research Program",
+    desc: "Trains students to think like early-stage investors. You learn to run diligence and write investment memos, source startups in a chosen sector and refer them to investors, and develop your own investment thesis. The first cohort of 6 scouts started in Spring 2026.",
+    bestFor: "You know the basics and want to think like an investor.",
+    youDo: "Diligence, investment memos, sector sourcing, and your own thesis.",
+  },
+  {
+    slug: "mentorship",
+    name: "Mentorship",
+    desc: "A structured 12-week cohort that pairs you with a mentor in venture for guidance on your path. 230+ mentees from 80+ schools, matched with 130 mentors so far.",
+    bestFor: "You want someone in the industry in your corner.",
+    youDo: "A 12-week cohort with a mentor from venture.",
+  },
 ];
 
 export const podcastBlurb =

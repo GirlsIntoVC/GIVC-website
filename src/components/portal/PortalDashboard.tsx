@@ -33,7 +33,7 @@ import {
 
 function Card({ title, icon: Icon, children, className = "" }: { title: string; icon: React.ComponentType<{ className?: string }>; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-3xl bg-white p-6 shadow-sm ${className}`}>
+    <section className={`rounded-lg bg-white p-6 shadow-sm ${className}`}>
       <h2 className="flex items-center gap-2 font-display text-xl text-navy">
         <Icon className="h-5 w-5 text-hot" /> {title}
       </h2>
@@ -60,7 +60,7 @@ function MemberView() {
         <div className="mt-2 h-2 rounded-full bg-soft">
           <div className="h-2 rounded-full bg-hot" style={{ width: `${pct}%` }} />
         </div>
-        <div className="mt-5 rounded-2xl bg-cream p-4 text-sm">
+        <div className="mt-5 rounded-lg bg-cream p-4 text-sm">
           <div className="text-xs font-semibold uppercase tracking-widest text-hot">Next session</div>
           <div className="mt-1 font-semibold text-navy">{fellowship.nextSession.title}</div>
           <div className="text-navy/70">{fellowship.nextSession.when}</div>
@@ -115,7 +115,7 @@ function ExecView() {
     <>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {orgStats.map((s) => (
-          <div key={s.label} className="rounded-2xl bg-white p-5 text-center shadow-sm">
+          <div key={s.label} className="rounded-lg bg-white p-5 text-center shadow-sm">
             <div className="font-display text-3xl text-navy">{s.value}</div>
             <div className="mt-1 text-xs uppercase tracking-widest text-navy/60">{s.label}</div>
           </div>

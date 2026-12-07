@@ -8,7 +8,7 @@ export function LeaderCard({ leader, flip }: { leader: Leader; flip?: boolean })
   return (
     <div className={`grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-center ${flip ? "md:[&>img]:order-2" : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={leader.photo} alt={leader.name} className="aspect-square w-full rounded-3xl object-cover shadow-glow transition-transform duration-500 hover:scale-[1.02]" />
+      <img src={leader.photo} alt={leader.name} className="aspect-square w-full rounded-lg object-cover transition-transform duration-500 hover:scale-[1.02]" />
       <div>
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-hot">{leader.role}</p>
         <h3 className="mt-3 font-display text-4xl text-navy">{leader.name}</h3>

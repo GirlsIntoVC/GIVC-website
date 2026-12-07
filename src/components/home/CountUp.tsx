@@ -21,7 +21,7 @@ export function CountUp({ to, duration = 1600, suffix = "" }: { to: number; dura
           const start = performance.now();
           const step = (now: number) => {
             const p = Math.min((now - start) / duration, 1);
-            setValue(Math.round(to * (1 - (1 - p) ** 3)));
+            setValue(to * (1 - (1 - p) ** 3));
             if (p < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
@@ -33,9 +33,11 @@ export function CountUp({ to, duration = 1600, suffix = "" }: { to: number; dura
     return () => obs.disconnect();
   }, [to, duration]);
 
+  // Whole numbers count as integers; decimals (e.g. 2.4%) keep one place.
+  const dp = Number.isInteger(to) ? 0 : 1;
   return (
     <span ref={ref}>
-      {value.toLocaleString("en-US")}
+      {value.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp })}
       {suffix}
     </span>
   );

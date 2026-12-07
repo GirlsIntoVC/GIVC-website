@@ -26,13 +26,13 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
       <section className="bg-soft py-24">
         <div className="mx-auto max-w-4xl px-6">
           <Link href="/programs" className="text-sm font-semibold text-hot hover:underline">← All programs</Link>
-          <h1 className="mt-6 font-display text-5xl text-navy sm:text-6xl">{program.name}</h1>
+          <h1 className="mt-6 ss-rise font-display text-5xl font-semibold leading-none tracking-tight text-navy sm:text-7xl">{program.name}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy/80">{program.desc}</p>
         </div>
       </section>
       <section className="mx-auto max-w-4xl px-6 py-20">
-        <div className="rounded-3xl bg-white p-10 shadow-sm">
-          <h2 className="font-display text-3xl text-navy">Get involved</h2>
+        <div className="rounded-lg bg-white p-10 shadow-sm">
+          <h2 className="ss-rise font-display text-3xl text-navy">Get involved</h2>
           <p className="mt-4 text-navy/70">
             {isFellowship && (
               <>
@@ -52,9 +52,15 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
               </>
             )}
           </p>
-          <a href="mailto:team@girlsintovc.com" className="mt-8 inline-block rounded-full bg-hot px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5">
-            Apply
-          </a>
+          {isChapters ? (
+            <Link href="/programs#application-dates" className="mt-8 inline-block rounded-full bg-hot px-6 py-3 text-sm font-semibold text-white transition">
+              See when applications for chapter leads open!
+            </Link>
+          ) : (
+            <a href="mailto:team@girlsintovc.com" className="mt-8 inline-block rounded-full bg-hot px-6 py-3 text-sm font-semibold text-white transition">
+              Apply
+            </a>
+          )}
         </div>
       </section>
     </>

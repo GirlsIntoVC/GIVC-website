@@ -6,8 +6,8 @@ export function EventCard({ event, compact = false }: { event: GivcEvent; compac
   const badge = dateBadge(event);
   const host = event.chapter && event.chapter !== "National team" ? `Hosted by GIVC ${event.chapter}` : "Hosted by Girls Into VC National";
   return (
-    <article className={`flex w-full gap-5 rounded-2xl bg-soft shadow-sm transition-shadow hover:shadow-glow ${compact ? "flex-col p-6" : "flex-col p-8 sm:flex-row sm:p-10"}`}>
-      <div className="flex w-16 shrink-0 flex-col items-center justify-center self-start rounded-2xl bg-white py-3 text-center shadow-sm">
+    <article className={`flex w-full gap-5 rounded-lg bg-soft shadow-sm transition-shadow ${compact ? "flex-col p-6" : "flex-col p-8 sm:flex-row sm:p-10"}`}>
+      <div className="flex w-16 shrink-0 flex-col items-center justify-center self-start rounded-lg bg-white py-3 text-center shadow-sm">
         <span className="text-xs font-bold tracking-widest text-hot">{badge.month}</span>
         <span className="font-display text-3xl leading-none text-navy">{badge.day}</span>
       </div>
@@ -38,14 +38,14 @@ export function EventCard({ event, compact = false }: { event: GivcEvent; compac
         </div>
         {event.description && <p className={`mt-4 text-sm leading-relaxed text-navy/80 ${compact ? "line-clamp-3" : ""}`}>{event.description}</p>}
         {event.rsvpUrl && (
-          <a href={event.rsvpUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full bg-hot px-5 py-2 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5">
+          <a href={event.rsvpUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full bg-hot px-5 py-2 text-sm font-semibold text-white transition">
             Sign up!
           </a>
         )}
       </div>
       {!compact && event.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={event.imageUrl} alt="" className="h-48 w-full rounded-2xl object-cover sm:w-56" />
+        <img src={event.imageUrl} alt="" className="h-48 w-full rounded-lg object-cover sm:w-56" />
       )}
     </article>
   );

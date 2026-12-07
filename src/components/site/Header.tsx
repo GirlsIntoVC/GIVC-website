@@ -16,6 +16,10 @@ const nav = [
   { to: "/campus-chapters", label: "Chapters" },
 ];
 
+// The member portal is a prototype (mock sign-in). It shows when running locally, and on a
+// deployed site only if NEXT_PUBLIC_SHOW_PORTAL=true.
+const showPortal = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_PORTAL === "true";
+
 function isActive(pathname: string, to: string) {
   return to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(to + "/");
 }
@@ -43,6 +47,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          {showPortal && (
           <Link
             href={session ? "/portal" : "/portal/login"}
             className={`inline-flex items-center gap-1.5 rounded-full border border-hot/40 px-4 py-2 text-sm font-semibold text-hot transition hover:bg-soft ${pathname.startsWith("/portal") ? "bg-soft" : ""}`}
@@ -50,9 +55,10 @@ export function Header() {
             <UserRound className="h-4 w-4" />
             {portalLabel}
           </Link>
+          )}
           <Link
             href="/donate"
-            className="rounded-full bg-hot px-5 py-2 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:shadow-glow-lg"
+            className="rounded-full bg-hot px-5 py-2 text-sm font-semibold text-white transition"
           >
             Donate
           </Link>
@@ -71,11 +77,13 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href={session ? "/portal" : "/portal/login"} className="block py-2 font-semibold text-hot" onClick={() => setOpen(false)}>
-                {portalLabel}
-              </Link>
-            </li>
+            {showPortal && (
+              <li>
+                <Link href={session ? "/portal" : "/portal/login"} className="block py-2 font-semibold text-hot" onClick={() => setOpen(false)}>
+                  {portalLabel}
+                </Link>
+              </li>
+            )}
             <li>
               <Link href="/donate" onClick={() => setOpen(false)} className="mt-2 inline-block rounded-full bg-hot px-5 py-2 font-semibold text-white">
                 Donate

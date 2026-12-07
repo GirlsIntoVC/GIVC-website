@@ -1,8 +1,12 @@
 // Campus chapter directory, migrated from the Lovable prototype.
 //
-// `instagram` is the chapter's Instagram handle (no @). It powers the social
-// section on /events. They are empty in the prototype: fill them in (or move
-// this list into the Notion "Chapters" database and read it from there).
+// `instagram` is the chapter's Instagram handle (no @). It powers the chapter
+// cards and the social section on /events.
+// GUESS: handles follow nadia's pattern "girlsintovc.<school>", but the school
+// part is a guess and none are verified yet (Instagram blocks automated checks).
+// `logoUrl`: school seal/crest from Wikimedia (hot-linked for the demo; download
+// into /public before launch, or swap for each chapter's own logo).
+// `linkedinUrl`: empty until chapters send their LinkedIn page URLs.
 export type ChapterStatus = "active" | "fall2026";
 export type Chapter = {
   name: string;
@@ -13,13 +17,86 @@ export type Chapter = {
   instagram: string;
 };
 
-const c = (name: string, status: ChapterStatus, searchAliases: string[] = [], instagram = ""): Chapter => ({
+const W = "https://thumb.wikimedia.org/wikipedia/";
+const logos: Record<string, string> = {
+  // Logos nadia sent (Dec 2026), stored locally:
+  "Cornell Tech": "/chapters/cornell-tech.png",
+  "Miami Dade College": "/chapters/miami-dade.png",
+  "University of North Dakota": "/chapters/north-dakota.png",
+  "Wellesley College": "/chapters/wellesley.png",
+  "Babson College": W + "en/thumb/b/b5/Babson_College_seal.svg/330px-Babson_College_seal.svg.png",
+  "Claremont McKenna College": W + "en/thumb/7/73/Claremont_McKenna_College_Seal.svg/330px-Claremont_McKenna_College_Seal.svg.png",
+  "Columbia University": W + "commons/thumb/3/33/Coat_of_Arms_of_Columbia_University.svg/330px-Coat_of_Arms_of_Columbia_University.svg.png",
+  "Duke University": W + "commons/thumb/d/d5/Duke_University_Seal.png/330px-Duke_University_Seal.png",
+  "Emory University": W + "en/thumb/6/63/Emory_University_Seal.svg/330px-Emory_University_Seal.svg.png",
+  "Georgia Institute of Technology": W + "commons/thumb/6/6c/Georgia_Tech_seal.svg/330px-Georgia_Tech_seal.svg.png",
+  "New York University": W + "commons/thumb/1/16/New_York_University_Seal.svg/330px-New_York_University_Seal.svg.png",
+  "Northeastern University": W + "commons/thumb/b/bb/NU_RGB_seal_R.png/330px-NU_RGB_seal_R.png",
+  "Princeton University": W + "commons/thumb/d/d0/Princeton_seal.svg/330px-Princeton_seal.svg.png",
+  "Rice University": W + "en/thumb/c/c7/Rice_University_seal.svg/330px-Rice_University_seal.svg.png",
+  "Swarthmore College": W + "en/thumb/8/8e/Formal_Seal_of_Swarthmore_College%2C_Swarthmore%2C_PA%2C_USA.svg/330px-Formal_Seal_of_Swarthmore_College%2C_Swarthmore%2C_PA%2C_USA.svg.png",
+  "University of Arizona": W + "en/thumb/e/e4/University_of_Arizona_seal.svg/330px-University_of_Arizona_seal.svg.png",
+  "University of California, Berkeley": W + "commons/thumb/a/a1/Seal_of_University_of_California%2C_Berkeley.svg/330px-Seal_of_University_of_California%2C_Berkeley.svg.png",
+  "University of California, Los Angeles": W + "commons/thumb/0/0d/The_University_of_California_UCLA.svg/330px-The_University_of_California_UCLA.svg.png",
+  "University of California, Santa Barbara": W + "commons/thumb/4/48/UC_Santa_Barbara_Seal.png/330px-UC_Santa_Barbara_Seal.png",
+  "University of Colorado Boulder": W + "commons/thumb/0/02/Seal_of_the_University_of_Colorado.svg/330px-Seal_of_the_University_of_Colorado.svg.png",
+  "University of Michigan": W + "commons/thumb/9/93/Seal_of_the_University_of_Michigan.svg/330px-Seal_of_the_University_of_Michigan.svg.png",
+  "University of Pennsylvania": W + "commons/thumb/9/92/UPenn_shield_with_banner.svg/330px-UPenn_shield_with_banner.svg.png",
+  "University of Southern California": W + "commons/thumb/5/5c/University_of_Southern_California_%28USC%29_seal.svg/330px-University_of_Southern_California_%28USC%29_seal.svg.png",
+  "University of Texas at Austin": W + "en/thumb/e/e1/University_of_Texas_at_Austin_seal.svg/330px-University_of_Texas_at_Austin_seal.svg.png",
+  "University of Toronto": W + "en/thumb/0/04/Utoronto_coa.svg/330px-Utoronto_coa.svg.png",
+  "Yale University": W + "commons/thumb/0/07/Yale_University_Shield_1.svg/330px-Yale_University_Shield_1.svg.png",
+  "American University": W + "en/thumb/8/8b/American_University_Seal.svg/330px-American_University_Seal.svg.png",
+  "Brown University": W + "en/thumb/5/50/Shield_of_Brown_University.svg/330px-Shield_of_Brown_University.svg.png",
+  "Colgate University": W + "en/thumb/d/dc/Colgate_University_Seal_2018.svg/330px-Colgate_University_Seal_2018.svg.png",
+  "London School of Economics": W + "commons/thumb/4/42/London_School_of_Economics_Coat_of_Arms.svg/330px-London_School_of_Economics_Coat_of_Arms.svg.png",
+  "Stanford University": W + "commons/thumb/b/b5/Seal_of_Leland_Stanford_Junior_University.svg/330px-Seal_of_Leland_Stanford_Junior_University.svg.png",
+  "University of Connecticut": W + "en/thumb/5/56/University_of_Connecticut_seal.svg/330px-University_of_Connecticut_seal.svg.png",
+  "University of South Florida": W + "en/thumb/d/d1/University_of_South_Florida_seal.svg/330px-University_of_South_Florida_seal.svg.png",
+};
+const instagramSlug: Record<string, string> = {
+  "Babson College": "babson",
+  "Claremont McKenna College": "cmc",
+  "Columbia University": "columbia",
+  "Duke University": "duke",
+  "Emory University": "emory",
+  "Georgia Institute of Technology": "gatech",
+  "Miami Dade College": "mdc",
+  "New York University": "nyu",
+  "Northeastern University": "northeastern",
+  "Princeton University": "princeton",
+  "Rice University": "rice",
+  "Swarthmore College": "swarthmore",
+  "University of Arizona": "arizona",
+  "University of California, Berkeley": "berkeley",
+  "University of California, Los Angeles": "ucla",
+  "University of California, Santa Barbara": "ucsb",
+  "University of Colorado Boulder": "cuboulder",
+  "University of Michigan": "umich",
+  "University of Pennsylvania": "upenn",
+  "University of Southern California": "usc",
+  "University of Texas at Austin": "utaustin",
+  "University of Toronto": "uoft",
+  "Yale University": "yale",
+  "American University": "american",
+  "Brown University": "brown",
+  "Colgate University": "colgate",
+  "Cornell Tech": "cornelltech",
+  "London School of Economics": "lse",
+  "Stanford University": "stanford",
+  "University of Connecticut": "uconn",
+  "University of North Dakota": "und",
+  "University of South Florida": "usf",
+  "Wellesley College": "wellesley",
+};
+
+const c = (name: string, status: ChapterStatus, searchAliases: string[] = []): Chapter => ({
   name,
   searchAliases,
   status,
-  logoUrl: "",
+  logoUrl: logos[name] ?? "",
   linkedinUrl: "",
-  instagram,
+  instagram: instagramSlug[name] ? `girlsintovc.${instagramSlug[name]}` : "",
 });
 
 export const chapters: Chapter[] = [

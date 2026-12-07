@@ -2,29 +2,35 @@ export type SocialPost = {
   id: string;
   chapter: string;
   handle?: string;
-  /** Public Instagram URL (post or reel). Used for the official embed. */
+  /** Public Instagram URL (post or reel). */
   permalink: string;
   kind: "post" | "reel";
   caption?: string;
-  /** Only present for API-sourced posts */
+  /** Image (or video thumbnail). Present for API and demo posts; curated posts use the official embed instead. */
   mediaUrl?: string;
   timestamp?: string;
 };
 
-/** Stories can't be embedded with Instagram's official tools. We can only
- * show them when we own the account token (API) and link out to the profile. */
+/** A live story (Instagram only returns stories for 24 hours). */
 export type SocialStory = {
   id: string;
-  chapter: string;
-  handle: string;
   mediaUrl?: string;
   timestamp?: string;
+};
+
+/** One profile in the story row. `stories` empty = grey ring (nothing new). */
+export type StoryAccount = {
+  chapter: string;
+  /** Short name under the ring, e.g. "UCLA" */
+  label: string;
+  handle: string;
+  avatarUrl?: string;
+  stories: SocialStory[];
 };
 
 export type SocialFeed = {
+  accounts: StoryAccount[];
   posts: SocialPost[];
-  stories: SocialStory[];
-  /** Chapters/handles with a story ring even without API access (link-out only) */
-  storyLinks: { chapter: string; handle: string }[];
-  source: "api" | "curated";
+  /** api = live from Instagram; demo = sample data for the meeting; curated = hand-picked post URLs only */
+  source: "api" | "demo" | "curated";
 };

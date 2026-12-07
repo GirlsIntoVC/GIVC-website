@@ -2,10 +2,11 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { chapters } from "@/content/chapters";
 import { curatedPosts, nationalInstagram } from "@/content/social";
-import { fetchAccountMedia, fetchAccountStories, instagramAccounts } from "./instagram";
-import type { SocialFeed, SocialPost } from "./types";
+import { fetchAccountMedia, fetchAccountStories, fetchProfilePicture, instagramAccounts } from "./instagram";
+import { demoPosts, demoStories } from "./demo";
+import type { SocialFeed, SocialPost, StoryAccount } from "./types";
 
-export type { SocialFeed, SocialPost, SocialStory } from "./types";
+export type { SocialFeed, SocialPost, SocialStory, StoryAccount } from "./types";
 export const SOCIAL_TAG = "social";
 
 function curated(): SocialPost[] {
@@ -18,36 +19,52 @@ function curated(): SocialPost[] {
   }));
 }
 
+/** Accounts with new stories first (like Instagram), then the rest in directory order. */
+const byNewStories = (a: StoryAccount, b: StoryAccount) => Number(b.stories.length > 0) - Number(a.stories.length > 0);
+
 /**
- * Chapter Instagram content for the events page.
- * 1. If INSTAGRAM_ACCOUNTS is set, pull each account's latest posts + live stories.
- * 2. Always merge in curated post URLs from src/content/social.ts.
+ * Chapter Instagram stories and posts for the events page.
+ * Refreshed automatically: cached for 15 minutes, then re-fetched from Instagram
+ * on the next visit (or instantly via POST /api/revalidate). No AI, no manual step.
  */
 export async function getSocialFeed(): Promise<SocialFeed> {
   "use cache";
   cacheLife({ stale: 60, revalidate: 900, expire: 3600 });
   cacheTag(SOCIAL_TAG);
 
-  const storyLinks = [
-    { chapter: "National", handle: nationalInstagram },
-    ...chapters.filter((c) => c.instagram).map((c) => ({ chapter: c.name, handle: c.instagram })),
+  const base: StoryAccount[] = [
+    { chapter: "National", label: "GIVC", handle: nationalInstagram, stories: [] },
+    ...chapters.filter((c) => c.instagram).map((c) => ({ chapter: c.name, label: c.searchAliases[0] ?? c.name, handle: c.instagram, avatarUrl: c.logoUrl || undefined, stories: [] })),
   ];
 
-  const accounts = instagramAccounts();
-  if (accounts.length === 0) {
-    return { posts: curated(), stories: [], storyLinks, source: "curated" };
+  const configured = instagramAccounts();
+  if (configured.length > 0) {
+    const results = await Promise.allSettled(
+      configured.map(async (a) => ({ a, avatar: await fetchProfilePicture(a), media: await fetchAccountMedia(a), stories: await fetchAccountStories(a) })),
+    );
+    const posts: SocialPost[] = [];
+    for (const r of results) {
+      if (r.status !== "fulfilled") {
+        console.error("[social]", r.reason);
+        continue;
+      }
+      const { a, avatar, media, stories } = r.value;
+      posts.push(...media);
+      const existing = base.find((b) => b.handle === a.handle);
+      if (existing) Object.assign(existing, { stories, avatarUrl: avatar ?? existing.avatarUrl });
+      else base.push({ chapter: a.chapter, label: a.chapter, handle: a.handle, avatarUrl: avatar, stories });
+    }
+    posts.sort((x, y) => (y.timestamp ?? "").localeCompare(x.timestamp ?? ""));
+    return { accounts: base.sort(byNewStories), posts: posts.slice(0, 12), source: "api" };
   }
 
-  const results = await Promise.allSettled(accounts.map(async (a) => ({ media: await fetchAccountMedia(a), stories: await fetchAccountStories(a) })));
-  const posts: SocialPost[] = [];
-  const stories: SocialFeed["stories"] = [];
-  results.forEach((r) => {
-    if (r.status === "fulfilled") {
-      posts.push(...r.value.media);
-      stories.push(...r.value.stories);
-    } else console.error("[social]", r.reason);
-  });
-  posts.sort((a, b) => (b.timestamp ?? "").localeCompare(a.timestamp ?? ""));
-  for (const a of accounts) if (!storyLinks.some((s) => s.handle === a.handle)) storyLinks.push({ chapter: a.chapter, handle: a.handle });
-  return { posts: [...posts, ...curated()], stories, storyLinks, source: "api" };
+  if (process.env.SOCIAL_DEMO !== "off") {
+    const accounts = base.map((b) => ({
+      ...b,
+      stories: (demoStories[b.chapter] ?? []).map((src, i) => ({ id: `${b.handle}-demo-${i}`, mediaUrl: src })),
+    }));
+    return { accounts: accounts.sort(byNewStories), posts: demoPosts(accounts), source: "demo" };
+  }
+
+  return { accounts: base, posts: curated(), source: "curated" };
 }

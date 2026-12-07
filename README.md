@@ -64,24 +64,38 @@ Freshness: events are cached for 5 minutes. For instant updates, set `REVALIDATE
 
 Fields used: Event, Date, Chapter name, Type, Scope, Description, Place, RSVP link, Posters/Banner/other media (first file becomes the card image).
 
-### Instagram
+### Instagram (stories + latest posts, fully automatic, no AI)
 
-Two layers, both optional:
+The /events page shows an Instagram-style story row (colorful ring = a chapter has a live story, grey ring = nothing new; click a colorful ring to watch) and a grid of the latest posts across chapters.
 
-1. **Curated embeds (works today, no keys):** add public post/reel URLs to `src/content/social.ts`. They render with Instagram's official embed.
-2. **Automatic per-chapter feeds:** each chapter account must be an Instagram *Professional* (Business/Creator) account that authorizes a GIVC Meta app (Instagram API with Instagram Login). Put the long-lived tokens in `INSTAGRAM_ACCOUNTS` (see `.env.example`). Tokens last 60 days and must be refreshed.
+**How it updates:** the server asks Instagram's official API for each connected chapter's live stories and recent posts, caches the result for 15 minutes, then fetches again. Nobody has to do anything when a chapter posts. For instant refresh, `POST /api/revalidate?secret=...`.
 
-**Stories can't be embedded.** Instagram has no official story embed. The site shows story rings that link to each chapter's profile, and, when an account token is configured, shows that account's live stories (24-hour window only) as images. Put chapter handles in the `instagram` field in `src/content/chapters.ts` to give each chapter a ring.
+**Right now it shows DEMO data** (yellow "DEMO" label) with a few chapters having stories, so the meeting can see both ring states. It switches to real data as soon as `INSTAGRAM_ACCOUNTS` is set. `SOCIAL_DEMO=off` hides the demo.
+
+**One-time setup to make it real:**
+1. Each chapter switches its Instagram to a **Professional account** (Business or Creator). Free, in the Instagram app settings.
+2. GIVC creates one **Meta developer app** (developers.facebook.com) with the Instagram product.
+3. For **stories**, use *Instagram API with Facebook Login*: each chapter account is linked to a Facebook Page, a chapter admin logs in once, and we store its Instagram user ID and long-lived token (`instagram_basic`, `pages_read_engagement`). Posts-only accounts can use *Instagram API with Instagram Login* instead (no Facebook Page).
+4. Add each account to `INSTAGRAM_ACCOUNTS` (see `.env.example`). Tokens last about 60 days, so refresh them on a schedule (a monthly Vercel cron is enough).
+5. Live access for accounts outside the app's own team needs Meta **App Review** for those permissions.
+
+Limits from Instagram: stories are only available while live (24 hours), live videos and reshared stories are not returned, and only Professional accounts work. Chapter handles and the ring order come from `src/content/chapters.ts` (handles there are guesses following `girlsintovc.<school>`; verify them).
 
 ### Member portal
 
 `src/lib/portal/session.ts` is a **mock** (localStorage). The real auth owner should replace it and keep the `MemberSession` shape (`role: "member" | "executive"`). The exec "review queue" and "chapter health" panels are designed to read the same Notion views later.
 
-## Deploying to Vercel (after approval)
+## Deploy to Vercel
 
-1. Push this repo to GitHub.
-2. Vercel → **Add New Project** → import the repo (framework auto-detected as Next.js).
-3. Add the env vars above. Deploy.
+1. Push this repo to GitHub (`git add -A && git commit -m "..." && git push`).
+2. At [vercel.com/new](https://vercel.com/new), sign in with GitHub and import the repo. Vercel detects Next.js; keep the default build settings.
+3. Under **Environment Variables**, add what you have (all optional):
+   - `SOCIAL_DEMO=off` hides the demo Instagram stories and posts.
+   - `NOTION_TOKEN` and `NOTION_EVENTS_DATA_SOURCE_ID` show real events from Notion. Without them the events pages show demo events.
+   - `NEXT_PUBLIC_DONATE_URL` points the Donate button at your donation page.
+   - `NEXT_PUBLIC_SHOW_PORTAL=true` shows the member portal prototype (hidden by default on deployed sites).
+4. Click **Deploy**. Every later `git push` to `main` redeploys automatically.
+5. To use girlsintovc.com, add it under **Project → Settings → Domains** and follow the DNS steps Vercel shows.
 
 ## Known TODOs carried over from the prototype
 

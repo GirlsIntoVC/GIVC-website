@@ -10,7 +10,7 @@ export function Highlights() {
     <>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((h, i) => (
-          <article key={i} className="overflow-hidden rounded-2xl bg-soft">
+          <article key={i} className="overflow-hidden rounded-lg bg-soft">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {h.photo && <img src={h.photo} alt={h.school} className="aspect-video w-full object-cover" />}
             <div className="p-6">

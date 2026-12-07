@@ -36,7 +36,7 @@ export function TeamGrid() {
             {team
               .filter((m) => m.group === group)
               .map((m) => (
-                <div key={m.name} className="group relative overflow-hidden rounded-2xl bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
+                <div key={m.name} className="group relative overflow-hidden rounded-lg bg-white text-left shadow-sm transition-all duration-300">
                   <button onClick={() => setSelected(m)} className="block w-full text-left focus:outline-none" aria-label={`Read ${m.name}'s bio`}>
                     <Headshot member={m} className="aspect-square w-full" />
                     <div className="p-4 pr-12">
@@ -57,7 +57,7 @@ export function TeamGrid() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/50 p-4 backdrop-blur-sm" onClick={() => setSelected(null)}>
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-glow-lg animate-[pop_200ms_ease-out]"
+            className="relative w-full max-w-md overflow-hidden rounded-lg bg-white animate-[pop_200ms_ease-out]"
             role="dialog"
             aria-modal="true"
             aria-label={selected.name}

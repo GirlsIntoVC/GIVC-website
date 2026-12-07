@@ -24,7 +24,6 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             <li><a href={`mailto:${contact.email}`} className="hover:underline">{contact.email}</a></li>
             <li>{contact.location}</li>
-            <li><Link href="/portal" className="hover:underline">Member portal</Link></li>
           </ul>
         </div>
       </div>

@@ -32,7 +32,7 @@ export function InstagramEmbed({ url, captioned = false }: { url: string; captio
   }, [url]);
 
   return (
-    <div ref={ref} className="w-full [&_iframe]:!min-w-0 [&_iframe]:!rounded-2xl">
+    <div ref={ref} className="w-full [&_iframe]:!min-w-0 [&_iframe]:!rounded-lg">
       <blockquote
         className="instagram-media"
         data-instgrm-permalink={url}

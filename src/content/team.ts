@@ -7,8 +7,9 @@ export type TeamMember = { name: string; title: string; group: TeamGroup; headsh
 const m = (name: string, title: string, group: TeamGroup): TeamMember => ({ name, title, group, headshot: "", linkedin: "#", bio: "Bio coming soon." });
 
 export const team: TeamMember[] = [
-  m("Sarah Phillips", "CEO", "Executive Team"),
-  m("Suhani Pandya", "COO", "Executive Team"),
+  m("Suhani Pandya", "CEO", "Executive Team"),
+  // GUESS: Sarah's current role is unconfirmed (Suhani is CEO as of Dec 2026).
+  m("Sarah Phillips", "Former CEO", "Executive Team"),
   m("Chloe Goldberg", "Chief of Staff", "Executive Team"),
   m("Sophie Zhang", "Director of Development", "Executive Team"),
   m("Sheina Pribadi", "Associate of Development", "Executive Team"),
