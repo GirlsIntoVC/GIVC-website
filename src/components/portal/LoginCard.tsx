@@ -37,14 +37,14 @@ export function LoginCard() {
             <span className="grid h-10 w-10 place-items-center rounded-full bg-soft text-navy"><UserRound className="h-5 w-5" /></span>
             <span>
               <span className="block font-semibold text-navy">GIVC Member</span>
-              <span className="block text-xs text-navy/60">Maya Chen · Columbia chapter fellow</span>
+              <span className="block text-xs text-navy/60">Member · Columbia chapter</span>
             </span>
           </button>
           <button onClick={() => go("demo-exec")} className="flex items-center gap-3 rounded-lg bg-white p-4 text-left border border-navy/10 transition">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-hot text-white"><Crown className="h-5 w-5" /></span>
             <span>
               <span className="block font-semibold text-navy">Executive Member</span>
-              <span className="block text-xs text-navy/60">Suhani Pandya · CEO, national team</span>
+              <span className="block text-xs text-navy/60">E-Board · National team</span>
             </span>
           </button>
         </div>

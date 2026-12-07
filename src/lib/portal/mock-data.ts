@@ -14,8 +14,8 @@ export type MemberSession = {
 };
 
 export const demoMembers: MemberSession[] = [
-  { id: "demo-member", name: "Maya Chen", email: "maya@example.edu", role: "member", chapter: "Columbia University", joined: "Sep 2026" },
-  { id: "demo-exec", name: "Suhani Pandya", email: "suhani@example.org", role: "executive", title: "CEO", chapter: "National team", joined: "Sep 2023" },
+  { id: "demo-member", name: "Member", email: "member@example.edu", role: "member", chapter: "Columbia University", joined: "Sep 2026" },
+  { id: "demo-exec", name: "E-Board", email: "eboard@example.org", role: "executive", title: "E-Board", chapter: "National team", joined: "Sep 2023" },
 ];
 
 export const roleLabels: Record<Role, string> = {
