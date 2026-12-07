@@ -1,72 +1,73 @@
-// "Scroll story" (A5) home-page sections. Motion is pure CSS (see the ss-* rules in globals.css),
-// so these are server components and ship no JavaScript.
+// Home-page sections in the "Scroll reveal" direction (A4 on the style canvas, picked Dec 2026).
+// Motion is pure CSS (see the a4-* and ss-rise rules in globals.css), so these are server components.
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { programs, testimonials, type Testimonial } from "@/content/site";
+import { aboutParagraphs, gapStats, programs, testimonials } from "@/content/site";
 
-export function ScrollHero({ src, alt }: { src: string; alt: string }) {
+export function RevealHero({ title, src, alt }: { title: string; src: string; alt: string }) {
+  const words = title.split(" ");
   return (
-    <section className="ss-hero relative bg-cream">
-      <div className="ss-pin">
-        <Image src={src} alt={alt} fill priority sizes="100vw" className="ss-hero-img object-cover" />
-        <div className="ss-hero-in absolute inset-0 bg-gradient-to-b from-navy/0 via-navy/10 to-navy/70" />
-        <h1 className="ss-hero-title absolute inset-x-0 top-[9%] mx-auto max-w-6xl px-6 text-center font-display text-[2.6rem] font-semibold leading-[0.98] tracking-tight text-navy sm:text-6xl lg:text-7xl">
-          Redefining venture capital by empowering women globally
+    <>
+      <header className="mx-auto max-w-7xl px-6 pb-16 pt-24 text-center sm:px-10 sm:pt-32">
+        <h1 className="mx-auto max-w-5xl font-display text-5xl font-medium leading-[1.02] tracking-tight text-navy sm:text-7xl lg:text-[5.75rem]">
+          {words.map((w, i) => (
+            <span key={i}>
+              <span className="a4-in inline-block" style={{ animationDelay: `${(i * 0.07).toFixed(2)}s` }}>
+                {w}
+              </span>{" "}
+            </span>
+          ))}
         </h1>
-        <div className="ss-hero-in absolute inset-x-6 bottom-12 max-w-3xl text-white sm:inset-x-10 sm:bottom-16">
-          <p className="font-display text-3xl leading-tight sm:text-5xl">10,000+ members. 75+ countries.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/programs" className="rounded-full bg-hot px-7 py-3.5 font-semibold text-navy transition-colors hover:bg-white">
-              Explore programs
-            </Link>
-            <a href="#join" className="rounded-full border border-white/60 px-7 py-3.5 font-semibold text-white transition-colors hover:bg-white hover:text-navy">
-              Join us
-            </a>
-          </div>
+        <div className="a4-in mt-10 flex flex-wrap justify-center gap-3.5" style={{ animationDelay: "0.9s" }}>
+          <Link href="/programs" className="rounded-full bg-hot px-7 py-3.5 font-semibold text-navy transition-colors hover:bg-navy hover:text-navy">
+            Explore programs
+          </Link>
+          <Link href="/campus-chapters" className="rounded-full border border-navy/30 px-7 py-3.5 font-semibold text-navy transition-colors hover:border-navy">
+            Find your chapter
+          </Link>
+        </div>
+      </header>
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="a4-grow relative h-[60vw] max-h-[560px] min-h-[260px] overflow-hidden rounded">
+          <Image src={src} alt={alt} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
         </div>
       </div>
+    </>
+  );
+}
+
+export function WordByWordAbout() {
+  const words = aboutParagraphs[0].split(" ");
+  const n = words.length;
+  return (
+    <section className="a4-about mx-auto max-w-5xl px-6 py-32 sm:px-10 sm:py-40">
+      <h2 className="sr-only">About us</h2>
+      <p className="font-display text-3xl font-medium leading-[1.22] text-navy sm:text-5xl">
+        {words.map((w, i) => (
+          <span key={i} className="a4-w" style={{ "--s": (10 + (i / n) * 45).toFixed(1) } as CSSProperties}>
+            {w}{" "}
+          </span>
+        ))}
+      </p>
     </section>
   );
 }
 
-const storyLines: { text: string; side: "l" | "r"; big?: boolean }[] = [
-  { text: "We thought venture capital was open to anyone with a good idea…", side: "l", big: true },
-  { text: "until we learned only 12% of VCs are women.", side: "r", big: true },
-  { text: "Women hold 11% of partner seats and 7% of board seats.", side: "l" },
-  { text: "Female-founded startups get 2.4% of VC dollars.", side: "r" },
-  { text: "So in 2022 we started earlier: in high school and college.", side: "l" },
-  { text: "Today, Girls Into VC is the first nonprofit building the next generation of women in venture.", side: "r", big: true },
-];
-
-export function GapStory() {
+export function GapStats() {
   return (
-    <section className="ss-story relative mx-auto max-w-6xl px-6 pb-40 pt-32 sm:px-10">
+    <section className="mx-auto grid max-w-7xl gap-10 px-6 pb-32 sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
       <h2 className="sr-only">The gap we&apos;re closing</h2>
-      <div aria-hidden className="ss-line absolute bottom-28 left-6 top-28 origin-top border-l-2 border-dashed border-navy/30 sm:left-1/2" />
-      <div aria-hidden className="absolute bottom-24 left-6 top-24 w-0 sm:left-1/2">
-        <div className="ss-roll sticky top-[45%] grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-hot font-display text-base font-semibold text-white ring-[6px] ring-soft sm:h-[72px] sm:w-[72px] sm:text-xl">
-          GIVC
+      {gapStats.map((s) => (
+        <div key={s.label} className="ss-rise border-t border-navy/25 pt-5">
+          <div className="font-display text-6xl leading-none text-navy sm:text-7xl">
+            {s.value}
+            {s.suffix}
+          </div>
+          <div className="mt-3 text-navy/70">{s.label}</div>
         </div>
-      </div>
-      {storyLines.map((l) => (
-        <p
-          key={l.text}
-          className={`mb-32 pl-12 font-display font-semibold leading-[1.12] sm:mb-40 sm:w-[44%] sm:pl-0 ${
-            l.big ? "text-3xl sm:text-[2.8rem]" : "text-2xl sm:text-[2.3rem]"
-          } ${l.side === "l" ? "ss-focus-l sm:text-right" : "ss-focus-r sm:ml-[56%]"}`}
-        >
-          {l.text}
-        </p>
       ))}
     </section>
-  );
-}
-
-export function Wave({ from, to, flip = false }: { from: string; to: string; flip?: boolean }) {
-  return (
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden className="block h-16 w-full sm:h-28" style={{ background: from }}>
-      <path d={flip ? "M0,40 C240,110 480,110 720,60 C960,10 1200,10 1440,80 L1440,120 L0,120 Z" : "M0,80 C240,10 480,10 720,60 C960,110 1200,110 1440,40 L1440,120 L0,120 Z"} fill={to} />
-    </svg>
   );
 }
 
@@ -79,33 +80,28 @@ const programPhotos: Record<string, string> = {
   mentorship: "/assets/DSC09239.jpg",
 };
 
-export function ProgramsRail() {
+export function StackedPrograms() {
   return (
-    <section id="programs" className="ss-rail relative bg-navy text-white">
-      <div className="ss-pin flex flex-col justify-center">
-        <div className="flex items-end justify-between gap-6 px-6 sm:px-10">
-          <h2 className="font-display text-5xl leading-none sm:text-7xl">Programs</h2>
-          <div className="mb-4 hidden h-[3px] w-72 bg-white/15 sm:block" aria-hidden>
-            <div className="ss-rail-bar h-full origin-left bg-hot" />
-          </div>
-        </div>
-        <div className="ss-track flex gap-8 px-6 pt-12 sm:px-10">
-          {programs.map((p) => (
-            <Link key={p.slug} href={`/programs/${p.slug}`} className="group w-[78vw] flex-none sm:w-[520px]">
-              <div className="relative h-[34vh] max-h-[360px] min-h-[200px] overflow-hidden rounded-md">
-                <Image src={programPhotos[p.slug]} alt="" fill sizes="(min-width: 640px) 520px, 78vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-              </div>
-              <h3 className="mt-5 font-display text-3xl leading-tight sm:text-4xl">{p.name}</h3>
-              <p className="mt-2 max-w-md text-white/75">{p.youDo}</p>
-            </Link>
-          ))}
-          <div className="flex w-[60vw] flex-none flex-col justify-center sm:w-[380px]">
-            <p className="font-display text-3xl leading-tight">Not sure where you fit?</p>
-            <Link href="/programs" className="mt-5 self-start rounded-full bg-hot px-7 py-3.5 font-semibold text-navy transition-colors hover:bg-white">
-              Take the program quiz
-            </Link>
-          </div>
-        </div>
+    <section id="programs" className="bg-navy pb-40 pt-28 text-white">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <h2 className="ss-rise mb-14 font-display text-5xl font-medium sm:text-6xl">Programs</h2>
+        {programs.map((p, i) => (
+          <Link
+            key={p.slug}
+            href={`/programs/${p.slug}`}
+            className="group mb-10 grid gap-8 rounded-md bg-cream p-6 text-navy shadow-[0_-1px_0_rgba(23,29,58,0.08)] sm:sticky sm:p-7 md:grid-cols-2 md:gap-10"
+            style={{ top: `${96 + i * 22}px` }}
+          >
+            <div className="relative min-h-[220px] overflow-hidden rounded md:min-h-[280px]">
+              <Image src={programPhotos[p.slug]} alt="" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover" />
+            </div>
+            <div className="flex flex-col justify-center">
+              <span className="font-display text-xl text-[#b0336a]">0{i + 1}</span>
+              <h3 className="mt-2 font-display text-4xl font-medium leading-tight group-hover:text-[#b0336a] sm:text-5xl">{p.name}</h3>
+              <p className="mt-4 text-lg text-navy/80">{p.youDo}</p>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );
@@ -113,39 +109,25 @@ export function ProgramsRail() {
 
 function shortQuote(q: string) {
   const first = q.match(/^.*?[.!?](\s|$)/)?.[0]?.trim() ?? q;
-  return first.length > 170 ? first.slice(0, 167).trimEnd() + "…" : first;
+  return first.length > 190 ? first.slice(0, 187).trimEnd() + "…" : first;
 }
 
-const faceColors = ["bg-soft text-navy", "bg-navy text-white", "bg-hot text-navy"];
-
-function QuoteCard({ t, i }: { t: Testimonial; i: number }) {
+export function MemberQuotes() {
   return (
-    <figure className="w-[82vw] flex-none rounded-lg border border-navy/10 bg-white p-6 sm:w-[440px]">
-      <figcaption className="flex items-center gap-3.5">
-        <span className={`grid h-14 w-14 flex-none place-items-center rounded-full font-display text-lg ${faceColors[i % 3]}`}>{t.initials.slice(0, 2)}</span>
-        <span className="text-sm leading-snug">
-          <span className="block font-semibold text-navy">{t.name}</span>
-          <span className="block text-navy/60">{t.role}</span>
-        </span>
-      </figcaption>
-      <blockquote className="mt-4 font-display text-xl leading-snug text-navy">&ldquo;{shortQuote(t.quote)}&rdquo;</blockquote>
-    </figure>
-  );
-}
-
-export function MemberVoices() {
-  const row2 = [...testimonials].reverse();
-  return (
-    <section className="ss-voices overflow-hidden py-32">
-      <h2 className="ss-rise mb-14 px-6 text-center font-display text-4xl text-navy sm:text-6xl">In our members&apos; words</h2>
-      <div className="ss-row-l flex w-max gap-6 pl-6 sm:pl-10">
-        {[...testimonials, ...testimonials.slice(0, 2)].map((t, i) => (
-          <QuoteCard key={`a${i}`} t={t} i={i} />
-        ))}
-      </div>
-      <div className="ss-row-r mt-6 flex w-max gap-6 pl-6 sm:pl-10">
-        {[...row2, ...row2.slice(0, 2)].map((t, i) => (
-          <QuoteCard key={`b${i}`} t={t} i={i + 1} />
+    <section className="mx-auto max-w-7xl px-6 py-32 sm:px-10">
+      <h2 className="ss-rise font-display text-5xl font-medium text-navy sm:text-6xl">In our members&apos; words</h2>
+      <div className="mt-14 grid gap-7 md:grid-cols-2">
+        {testimonials.slice(0, 4).map((t, i) => (
+          <figure key={t.name} className={`ss-rise m-0 rounded-md border border-navy/10 bg-white p-8 ${i % 2 ? "md:mt-16" : ""}`}>
+            <figcaption className="flex items-center gap-3.5">
+              <span className="grid h-14 w-14 flex-none place-items-center rounded-full bg-soft font-display text-xl text-navy">{t.initials.slice(0, 2)}</span>
+              <span className="text-sm leading-snug">
+                <span className="block font-semibold text-navy">{t.name}</span>
+                <span className="block text-navy/65">{t.role}</span>
+              </span>
+            </figcaption>
+            <blockquote className="mt-5 font-display text-2xl leading-snug text-navy">&ldquo;{shortQuote(t.quote)}&rdquo;</blockquote>
+          </figure>
         ))}
       </div>
     </section>

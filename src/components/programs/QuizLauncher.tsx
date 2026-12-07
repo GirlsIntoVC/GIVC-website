@@ -18,7 +18,7 @@ export function QuizLauncher() {
           <span className="block font-display text-xl text-navy">Not sure which program fits?</span>
           <span className="block text-sm text-navy/60">7 quick questions about how you think and work</span>
         </span>
-        <span className="shrink-0 rounded-full bg-hot px-5 py-2 text-sm font-semibold text-white">Start quiz</span>
+        <span className="shrink-0 rounded-full bg-hot px-5 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white">Start quiz</span>
       </button>
       <dialog
         ref={ref}

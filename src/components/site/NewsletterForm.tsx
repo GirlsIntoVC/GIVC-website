@@ -11,7 +11,7 @@ export function NewsletterForm({ id = "newsletter-email", className = "" }: { id
         placeholder="you@example.com"
         className="w-full rounded-full border border-navy/20 bg-white px-5 py-3 text-sm text-navy outline-none placeholder:text-navy/40 focus:border-hot"
       />
-      <button type="submit" className="rounded-full bg-hot px-8 py-3 text-sm font-bold text-white transition hover:bg-navy">
+      <button type="submit" className="rounded-full bg-hot px-8 py-3 text-sm font-bold text-navy transition hover:bg-navy">
         Subscribe
       </button>
     </form>

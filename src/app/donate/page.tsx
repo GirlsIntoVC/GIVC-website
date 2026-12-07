@@ -52,7 +52,7 @@ const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 
 
 function DonateButton() {
   return (
-    <a href={DONATE_URL} className="inline-block rounded-full bg-hot px-8 py-3 text-base font-semibold text-white transition">
+    <a href={DONATE_URL} className="inline-block rounded-full bg-hot px-8 py-3 text-base font-semibold text-navy transition hover:bg-navy hover:text-white">
       Donate
     </a>
   );
@@ -64,14 +64,14 @@ export default function DonatePage() {
     <>
       <section className="bg-soft py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <h1 className="ss-rise font-display text-5xl font-semibold leading-none tracking-tight text-navy sm:text-7xl">Support Girls Into VC</h1>
+          <h1 className="ss-rise font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-navy sm:text-7xl">Support Girls Into VC</h1>
           <p className="mt-6 text-lg leading-relaxed text-navy/80">Your contribution supports fellowships, chapters, mentorship, and programming for the next generation of women in VC.</p>
           <div className="mt-10"><DonateButton /></div>
         </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">Opening the doors to venture capital</h2>
+        <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">Opening the doors to venture capital</h2>
         <p className="mt-6 text-lg leading-relaxed text-navy/80">
           Girls Into VC gives young women the tools, mentorship, and network to enter and thrive in venture capital. Through our programs and community, we work to close the gender gap in the industry and make sure the next generation of investors reflects the world they invest in.
         </p>
@@ -79,7 +79,7 @@ export default function DonatePage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-20">
         <div className="text-center">
-          <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">Support is especially timely</h2>
+          <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">Support is especially timely</h2>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {whyNow.map((w) => (
@@ -94,7 +94,7 @@ export default function DonatePage() {
       <section className="bg-cream py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
-            <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">Why your donation matters</h2>
+            <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">Why your donation matters</h2>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {whyGive.map(({ icon: Icon, title, body }) => (
@@ -110,12 +110,12 @@ export default function DonatePage() {
 
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="text-center">
-          <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">What your support makes possible</h2>
+          <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">What your support makes possible</h2>
         </div>
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {impact.map(({ icon: Icon, title, body }) => (
             <div key={title} className="text-center">
-              <Icon className="mx-auto h-7 w-7 text-hot" />
+              <Icon className="mx-auto h-7 w-7 text-berry" />
               <h3 className="mt-3 font-display text-xl text-navy">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-navy/80">{body}</p>
             </div>
@@ -125,7 +125,7 @@ export default function DonatePage() {
 
       <section className="bg-hot py-20 text-white">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="ss-rise text-center font-display text-3xl sm:text-4xl">In our members&apos; words</h2>
+          <h2 className="ss-rise text-center font-display font-medium text-3xl sm:text-4xl">In our members&apos; words</h2>
           <div className="mt-12 space-y-12">
             {quotes.map((q, i) => (
               <figure key={q.name} className={`flex flex-col items-center gap-6 text-center md:gap-10 md:text-left ${i % 2 ? "md:flex-row-reverse md:text-right" : "md:flex-row"}`}>
@@ -141,7 +141,7 @@ export default function DonatePage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <h2 className="ss-rise font-display text-4xl text-navy sm:text-5xl">Be part of what comes next.</h2>
+        <h2 className="ss-rise font-display font-medium text-4xl text-navy sm:text-5xl">Be part of what comes next.</h2>
         <p className="mt-5 text-lg leading-relaxed text-navy/80">Your support helps the next generation of women step confidently into venture capital.</p>
         <div className="mt-8"><DonateButton /></div>
       </section>
@@ -149,11 +149,11 @@ export default function DonatePage() {
       <section id="partners" className="bg-navy py-20 text-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
-            <h2 className="ss-rise font-display text-3xl sm:text-4xl">Become a community partner or sponsor</h2>
+            <h2 className="ss-rise font-display font-medium text-3xl sm:text-4xl">Become a community partner or sponsor</h2>
             <p className="mt-5 text-lg leading-relaxed text-white/80">
               Partner with Girls Into VC to reach ambitious students across our campus chapters. Sponsor a summit or hackathon, host a panel or office visit, or support our fellowship and mentorship programs.
             </p>
-            <a href="mailto:team@girlsintovc.com?subject=Community%20partnership%20%2F%20sponsorship" className="mt-8 inline-block rounded-full bg-hot px-8 py-3 text-base font-semibold text-white transition hover:bg-white hover:text-navy">
+            <a href="mailto:team@girlsintovc.com?subject=Community%20partnership%20%2F%20sponsorship" className="mt-8 inline-block rounded-full bg-hot px-8 py-3 text-base font-semibold text-navy transition hover:bg-white hover:text-navy">
               Speak to our team
             </a>
           </div>

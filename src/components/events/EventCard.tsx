@@ -6,39 +6,39 @@ export function EventCard({ event, compact = false }: { event: GivcEvent; compac
   const badge = dateBadge(event);
   const host = event.chapter && event.chapter !== "National team" ? `Hosted by GIVC ${event.chapter}` : "Hosted by Girls Into VC National";
   return (
-    <article className={`flex w-full gap-5 rounded-lg bg-soft shadow-sm transition-shadow ${compact ? "flex-col p-6" : "flex-col p-8 sm:flex-row sm:p-10"}`}>
-      <div className="flex w-16 shrink-0 flex-col items-center justify-center self-start rounded-lg bg-white py-3 text-center shadow-sm">
-        <span className="text-xs font-bold tracking-widest text-hot">{badge.month}</span>
+    <article className={`flex w-full gap-5 rounded-md border border-navy/10 bg-white  ${compact ? "flex-col p-6" : "flex-col p-8 sm:flex-row sm:p-10"}`}>
+      <div className="flex w-16 shrink-0 flex-col items-center justify-center self-start rounded-md bg-cream py-3 text-center border border-navy/10">
+        <span className="text-xs font-bold tracking-widest text-berry">{badge.month}</span>
         <span className="font-display text-3xl leading-none text-navy">{badge.day}</span>
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap gap-2">
-          {event.type && <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-hot">{event.type}</span>}
+          {event.type && <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-semibold text-berry">{event.type}</span>}
           {event.scope && event.scope !== "Chapter" && <span className="rounded-full bg-hot px-2.5 py-0.5 text-xs font-semibold text-white">{event.scope}</span>}
         </div>
         <h3 className={`mt-3 font-display text-navy ${compact ? "text-xl" : "text-2xl sm:text-3xl"}`}>{event.title}</h3>
-        <div className="mt-1 text-sm font-medium text-hot">{host}</div>
+        <div className="mt-1 text-sm font-medium text-berry">{host}</div>
         <div className="mt-4 space-y-2 text-sm text-navy/80">
           <span className="flex items-center gap-2">
-            <CalendarDays className="h-4 w-4 shrink-0 text-hot" />
+            <CalendarDays className="h-4 w-4 shrink-0 text-berry" />
             {formatEventDate(event)}
           </span>
           {event.place && (
             <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-hot" />
+              <MapPin className="h-4 w-4 shrink-0 text-berry" />
               {event.place}
             </span>
           )}
           {!compact && event.chapter && (
             <span className="flex items-center gap-2">
-              <Users className="h-4 w-4 shrink-0 text-hot" />
+              <Users className="h-4 w-4 shrink-0 text-berry" />
               {event.chapter}
             </span>
           )}
         </div>
         {event.description && <p className={`mt-4 text-sm leading-relaxed text-navy/80 ${compact ? "line-clamp-3" : ""}`}>{event.description}</p>}
         {event.rsvpUrl && (
-          <a href={event.rsvpUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full bg-hot px-5 py-2 text-sm font-semibold text-white transition">
+          <a href={event.rsvpUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full bg-hot px-5 py-2 text-sm font-semibold text-navy transition hover:bg-navy hover:text-white">
             Sign up!
           </a>
         )}

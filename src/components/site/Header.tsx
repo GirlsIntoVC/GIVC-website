@@ -32,7 +32,7 @@ export function Header() {
   const portalLabel = session ? session.name.split(" ")[0] : "Member login";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hot/10 bg-cream/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-navy/10 bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
         <Link href="/" aria-label="Girls Into VC home" className="flex items-center">
           <Image src="/assets/girls-into-vc-logo.png" alt="Girls Into VC" width={600} height={150} className="h-8 w-auto" priority />
@@ -42,7 +42,7 @@ export function Header() {
             <Link
               key={n.to}
               href={n.to}
-              className={`text-sm font-medium transition-colors hover:text-hot ${isActive(pathname, n.to) ? "text-hot" : "text-navy"}`}
+              className={`text-sm font-medium transition-colors hover:text-berry ${isActive(pathname, n.to) ? "text-berry" : "text-navy"}`}
             >
               {n.label}
             </Link>
@@ -50,7 +50,7 @@ export function Header() {
           {showPortal && (
           <Link
             href={session ? "/portal" : "/portal/login"}
-            className={`inline-flex items-center gap-1.5 rounded-full border border-hot/40 px-4 py-2 text-sm font-semibold text-hot transition hover:bg-soft ${pathname.startsWith("/portal") ? "bg-soft" : ""}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border border-hot/40 px-4 py-2 text-sm font-semibold text-berry transition hover:bg-soft ${pathname.startsWith("/portal") ? "bg-soft" : ""}`}
           >
             <UserRound className="h-4 w-4" />
             {portalLabel}
@@ -58,7 +58,7 @@ export function Header() {
           )}
           <Link
             href="/donate"
-            className="rounded-full bg-hot px-5 py-2 text-sm font-semibold text-white transition"
+            className="rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-berry"
           >
             Donate
           </Link>
@@ -72,20 +72,20 @@ export function Header() {
           <ul className="flex flex-col gap-3">
             {nav.map((n) => (
               <li key={n.to}>
-                <Link href={n.to} className="block py-2 text-navy hover:text-hot" onClick={() => setOpen(false)}>
+                <Link href={n.to} className="block py-2 text-navy hover:text-berry" onClick={() => setOpen(false)}>
                   {n.label}
                 </Link>
               </li>
             ))}
             {showPortal && (
               <li>
-                <Link href={session ? "/portal" : "/portal/login"} className="block py-2 font-semibold text-hot" onClick={() => setOpen(false)}>
+                <Link href={session ? "/portal" : "/portal/login"} className="block py-2 font-semibold text-berry" onClick={() => setOpen(false)}>
                   {portalLabel}
                 </Link>
               </li>
             )}
             <li>
-              <Link href="/donate" onClick={() => setOpen(false)} className="mt-2 inline-block rounded-full bg-hot px-5 py-2 font-semibold text-white">
+              <Link href="/donate" onClick={() => setOpen(false)} className="mt-2 inline-block rounded-full bg-navy px-5 py-2 font-semibold text-white">
                 Donate
               </Link>
             </li>

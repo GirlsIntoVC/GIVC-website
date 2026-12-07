@@ -10,7 +10,7 @@ export function EventsExplorer({ events }: { events: GivcEvent[] }) {
   const shown = chapter === "All" ? events : events.filter((e) => e.chapter === chapter);
 
   if (events.length === 0) {
-    return <p className="mt-8 rounded-lg bg-white p-8 text-center text-navy/70 shadow-sm">No upcoming events right now. New events are added regularly, so check back soon!</p>;
+    return <p className="mt-8 rounded-lg bg-white p-8 text-center text-navy/70 border border-navy/10">No upcoming events right now. New events are added regularly, so check back soon!</p>;
   }
 
   return (

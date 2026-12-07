@@ -21,7 +21,7 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
 export default function ProgramsPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 pb-20 pt-16">
-      <h1 className="ss-rise font-display text-5xl font-semibold leading-none tracking-tight text-navy sm:text-7xl">Programs</h1>
+      <h1 className="ss-rise font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-navy sm:text-7xl">Programs</h1>
       <div className="mt-8">
         <QuizLauncher />
       </div>
@@ -32,12 +32,12 @@ export default function ProgramsPage() {
           return (
             <Link key={p.slug} href={`/programs/${p.slug}`} className="group grid gap-3 py-6 md:grid-cols-[280px_1fr_1fr_auto] md:items-center md:gap-8">
               <div className="flex items-center gap-3">
-                {Icon ? <Icon className="h-6 w-6 shrink-0 text-hot" /> : null}
-                <h2 className="ss-rise font-display text-2xl text-navy group-hover:text-hot">{p.name}</h2>
+                {Icon ? <Icon className="h-6 w-6 shrink-0 text-berry" /> : null}
+                <h2 className="ss-rise font-display font-medium text-2xl text-navy group-hover:text-berry">{p.name}</h2>
               </div>
               <p className="text-navy/80"><span className="block text-xs font-semibold uppercase tracking-widest text-navy/50">Best for</span>{p.bestFor}</p>
               <p className="text-navy/80"><span className="block text-xs font-semibold uppercase tracking-widest text-navy/50">What you do</span>{p.youDo}</p>
-              <span className="text-sm font-semibold text-hot">Details →</span>
+              <span className="text-sm font-semibold text-berry">Details →</span>
             </Link>
           );
         })}
@@ -46,7 +46,7 @@ export default function ProgramsPage() {
 
       {applicationTimeline.length > 0 && (
         <section id="application-dates" className="mt-16 scroll-mt-24" aria-labelledby="timeline-heading">
-          <h2 id="timeline-heading" className="ss-rise font-display text-3xl text-navy">Application dates</h2>
+          <h2 id="timeline-heading" className="ss-rise font-display font-medium text-3xl text-navy">Application dates</h2>
           {applicationTimeline.some((w) => w.placeholder) && (
             <p role="note" className="mt-4 rounded-md border-2 border-dashed border-[#d97706] bg-[#fef3c7] px-4 py-3 text-sm font-semibold text-[#78350f]">
               PLACEHOLDER: application dates still needed. Confirm them before launch.

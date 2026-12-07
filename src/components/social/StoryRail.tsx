@@ -76,7 +76,7 @@ export function StoryRail({ accounts }: { accounts: StoryAccount[] }) {
   return (
     <div className="relative mt-8">
       {!edges.start && (
-        <button type="button" onClick={() => page(-1)} aria-label="Scroll stories left" className="absolute left-0 top-7 z-10 -translate-x-1/2 rounded-full border border-navy/10 bg-white p-1.5 text-navy shadow-sm hover:bg-soft">
+        <button type="button" onClick={() => page(-1)} aria-label="Scroll stories left" className="absolute left-0 top-7 z-10 -translate-x-1/2 rounded-full border border-navy/10 bg-white p-1.5 text-navy border border-navy/10 hover:bg-soft">
           <ChevronLeft className="h-5 w-5" />
         </button>
       )}
@@ -111,7 +111,7 @@ export function StoryRail({ accounts }: { accounts: StoryAccount[] }) {
         })}
       </div>
       {!edges.end && (
-        <button type="button" onClick={() => page(1)} aria-label="Scroll stories right" className="absolute right-0 top-7 z-10 translate-x-1/2 rounded-full border border-navy/10 bg-white p-1.5 text-navy shadow-sm hover:bg-soft">
+        <button type="button" onClick={() => page(1)} aria-label="Scroll stories right" className="absolute right-0 top-7 z-10 translate-x-1/2 rounded-full border border-navy/10 bg-white p-1.5 text-navy border border-navy/10 hover:bg-soft">
           <ChevronRight className="h-5 w-5" />
         </button>
       )}

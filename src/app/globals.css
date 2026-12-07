@@ -16,6 +16,7 @@
   --color-soft: var(--soft);
   --color-navy: var(--navy);
   --color-hot: var(--hot);
+  --color-berry: #b0336a; /* A4 link/accent pink, readable on cream */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -63,65 +64,30 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   "Scroll story" (A5) motion. The scroll position drives these, using
-   CSS scroll-driven animations (Chrome, Edge, Safari 26+). Browsers
-   without support get a static, fully readable page.
+   "Scroll reveal" (A4) motion, using CSS scroll-driven animations
+   (Chrome, Edge, Safari 26+). Other browsers show the page without motion.
    ------------------------------------------------------------------ */
-.ss-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.ss-hero { height: 100svh; }
-.ss-hero-title { display: none; }
-.ss-rail { height: auto; }
-.ss-rail .ss-pin { position: static; height: auto; padding: 96px 0; }
-.ss-rail .ss-track { overflow-x: auto; width: auto; }
+@keyframes a4-up { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+@keyframes a4-lit { from { opacity: 0.14; } to { opacity: 1; } }
+@keyframes a4-grow { from { transform: scale(0.86); border-radius: 28px; } to { transform: none; border-radius: 4px; } }
 
-@keyframes ss-hero-img { from { clip-path: inset(46% 6% 5% 6% round 20px); } to { clip-path: inset(0 0 0 0 round 0); } }
-@media (min-width: 768px) {
-  @keyframes ss-hero-img { from { clip-path: inset(40% 26% 6% 26% round 28px); } to { clip-path: inset(0 0 0 0 round 0); } }
-}
-@keyframes ss-out { to { opacity: 0; transform: translateY(-120px) scale(0.92); } }
-@keyframes ss-in { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
-@keyframes ss-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes ss-roll { from { transform: translateX(-50%) rotate(0); } to { transform: translateX(-50%) rotate(720deg); } }
-@keyframes ss-focus-l { 0% { opacity: 0.12; transform: translateX(-90px); } 40%, 62% { opacity: 1; transform: none; } 100% { opacity: 0.2; transform: none; } }
-@keyframes ss-focus-r { 0% { opacity: 0.12; transform: translateX(90px); } 40%, 62% { opacity: 1; transform: none; } 100% { opacity: 0.2; transform: none; } }
-@keyframes ss-slide { from { transform: translateX(0); } to { transform: translateX(calc(-100% + 100vw)); } }
-@keyframes ss-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes ss-row-l { from { transform: translateX(0); } to { transform: translateX(-35%); } }
-@keyframes ss-row-r { from { transform: translateX(-35%); } to { transform: translateX(0); } }
-@keyframes ss-zoom { from { transform: scale(0.55); opacity: 0.2; } to { transform: none; opacity: 1; } }
-@keyframes ss-rise { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+/* Hero headline words rise in on load. */
+.a4-in { animation: a4-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
 @supports (animation-timeline: view()) {
-  .ss-hero { height: 220vh; view-timeline-name: --ss-hero; }
-  .ss-hero-title { display: block; }
-  .ss-hero-img { animation: ss-hero-img linear both; animation-timeline: --ss-hero; animation-range: contain 0% contain 70%; }
-  .ss-hero-title { animation: ss-out linear both; animation-timeline: --ss-hero; animation-range: contain 0% contain 35%; }
-  .ss-hero-in { animation: ss-in linear both; animation-timeline: --ss-hero; animation-range: contain 55% contain 85%; }
-
-  .ss-story { view-timeline-name: --ss-story; }
-  .ss-line { animation: ss-draw linear both; animation-timeline: --ss-story; animation-range: cover 15% cover 85%; }
-  .ss-roll { animation: ss-roll linear both; animation-timeline: --ss-story; animation-range: cover 10% cover 90%; }
-  .ss-focus-l { animation: ss-focus-l linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-  .ss-focus-r { animation: ss-focus-r linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-
-  .ss-rail { height: 420vh; view-timeline-name: --ss-rail; }
-  .ss-rail .ss-pin { position: sticky; height: 100svh; padding: 0; }
-  .ss-rail .ss-track { overflow: visible; width: max-content; animation: ss-slide linear both; animation-timeline: --ss-rail; animation-range: contain 0% contain 100%; }
-  .ss-rail-bar { animation: ss-bar linear both; animation-timeline: --ss-rail; animation-range: contain 0% contain 100%; }
-
-  .ss-voices { view-timeline-name: --ss-voices; }
-  .ss-row-l { animation: ss-row-l linear both; animation-timeline: --ss-voices; animation-range: cover 0% cover 100%; }
-  .ss-row-r { animation: ss-row-r linear both; animation-timeline: --ss-voices; animation-range: cover 0% cover 100%; }
-
-  .ss-zoom { animation: ss-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-  .ss-rise { animation: ss-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  /* Headings and cards rise in as they scroll into view. */
+  .ss-rise { animation: a4-up linear both; animation-timeline: view(); animation-range: entry 5% entry 70%; }
+  /* Hero photo grows to full size. */
+  .a4-grow { animation: a4-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  /* About sentence lights up word by word (each word sets --s, its start in %). */
+  .a4-about { view-timeline-name: --a4-about; }
+  .a4-w {
+    animation: a4-lit linear both;
+    animation-timeline: --a4-about;
+    animation-range: cover calc(var(--s) * 1%) cover calc(var(--s) * 1% + 8%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ss-hero { height: 100svh; }
-  .ss-hero-title { display: none; }
-  .ss-hero-img, .ss-hero-in, .ss-line, .ss-roll, .ss-focus-l, .ss-focus-r, .ss-rail-bar, .ss-row-l, .ss-row-r, .ss-zoom, .ss-rise { animation: none; }
-  .ss-rail { height: auto; }
-  .ss-rail .ss-pin { position: static; height: auto; padding: 96px 0; }
-  .ss-rail .ss-track { animation: none; overflow-x: auto; width: auto; }
+  .a4-in, .ss-rise, .a4-grow, .a4-w { animation: none; }
 }

@@ -53,9 +53,9 @@ export function ChapterDirectory() {
         </div>
       </div>
       {results.length === 0 ? (
-        <p className="mt-10 rounded-lg bg-white p-8 text-center text-navy/80 shadow-sm">
+        <p className="mt-10 rounded-lg bg-white p-8 text-center text-navy/80 border border-navy/10">
           We don&apos;t have a chapter at your school yet. Interested in starting one? See the Chapter FAQ below or email{" "}
-          <a href="mailto:team@girlsintovc.com" className="font-semibold text-hot underline underline-offset-2">team@girlsintovc.com</a>.
+          <a href="mailto:team@girlsintovc.com" className="font-semibold text-berry underline underline-offset-2">team@girlsintovc.com</a>.
         </p>
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -70,16 +70,16 @@ export function ChapterDirectory() {
                 <div aria-hidden className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-soft font-display text-lg text-navy">{schoolInitials(c.name)}</div>
               )}
               <div className="min-w-0 flex-1">
-                <h2 className="font-display text-lg leading-snug text-navy">{c.name}</h2>
+                <h2 className="font-display font-medium text-lg leading-snug text-navy">{c.name}</h2>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   {c.status === "fall2026" && <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-semibold text-navy">Launching Fall 2026</span>}
                   {c.linkedinUrl && (
-                    <a href={c.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} chapter on LinkedIn`} className="text-hot hover:text-navy">
+                    <a href={c.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} chapter on LinkedIn`} className="text-berry hover:text-navy">
                       <LinkedinIcon className="h-4 w-4" />
                     </a>
                   )}
                   {c.instagram && (
-                    <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} chapter on Instagram`} className="inline-flex items-center gap-1 text-sm text-hot hover:text-navy">
+                    <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} chapter on Instagram`} className="inline-flex items-center gap-1 text-sm text-berry hover:text-navy">
                       <InstagramIcon className="h-4 w-4" />
                       <span>@{c.instagram}</span>
                     </a>

@@ -22,7 +22,7 @@ export function Highlights() {
       </div>
       {chapterHighlights.length > 3 && (
         <div className="mt-6 text-center">
-          <button type="button" onClick={() => setAll((a) => !a)} className="rounded-full border border-hot px-6 py-2.5 text-sm font-semibold text-hot transition-colors hover:bg-hot hover:text-white">
+          <button type="button" onClick={() => setAll((a) => !a)} className="rounded-full border border-hot px-6 py-2.5 text-sm font-semibold text-berry transition-colors hover:bg-hot hover:text-navy">
             {all ? "See less" : "See more"}
           </button>
         </div>

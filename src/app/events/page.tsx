@@ -31,29 +31,29 @@ async function UpcomingEvents() {
 export default function EventsPage() {
   return (
     <section className="mx-auto max-w-5xl px-6 pb-20 pt-16">
-      <h1 className="ss-rise font-display text-5xl font-semibold leading-none tracking-tight text-navy sm:text-7xl">Events</h1>
+      <h1 className="ss-rise font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-navy sm:text-7xl">Events</h1>
 
       <section className="mt-14">
-        <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">Upcoming Events</h2>
+        <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">Upcoming Events</h2>
         <Suspense fallback={<UpcomingEventsStripSkeleton />}>
           <UpcomingEvents />
         </Suspense>
       </section>
 
       <section className="mt-20">
-        <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">From our chapters</h2>
+        <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">From our chapters</h2>
         <Suspense fallback={<ChapterSocialSkeleton />}>
           <ChapterSocial />
         </Suspense>
       </section>
 
       <section className="mt-20">
-        <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">{galleryTitle}</h2>
+        <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">{galleryTitle}</h2>
         <PhotoGallery photos={galleryPhotos} />
       </section>
 
       <section className="mt-20">
-        <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">Past Events</h2>
+        <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">Past Events</h2>
         <div id="past-events">
           <PastEventsCarousel events={pastEvents} />
         </div>

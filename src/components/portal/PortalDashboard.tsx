@@ -33,9 +33,9 @@ import {
 
 function Card({ title, icon: Icon, children, className = "" }: { title: string; icon: React.ComponentType<{ className?: string }>; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-lg bg-white p-6 shadow-sm ${className}`}>
-      <h2 className="flex items-center gap-2 font-display text-xl text-navy">
-        <Icon className="h-5 w-5 text-hot" /> {title}
+    <section className={`rounded-lg bg-white p-6 border border-navy/10 ${className}`}>
+      <h2 className="flex items-center gap-2 font-display font-medium text-xl text-navy">
+        <Icon className="h-5 w-5 text-berry" /> {title}
       </h2>
       <div className="mt-4">{children}</div>
     </section>
@@ -61,14 +61,14 @@ function MemberView() {
           <div className="h-2 rounded-full bg-hot" style={{ width: `${pct}%` }} />
         </div>
         <div className="mt-5 rounded-lg bg-cream p-4 text-sm">
-          <div className="text-xs font-semibold uppercase tracking-widest text-hot">Next session</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-berry">Next session</div>
           <div className="mt-1 font-semibold text-navy">{fellowship.nextSession.title}</div>
           <div className="text-navy/70">{fellowship.nextSession.when}</div>
         </div>
         <ul className="mt-4 space-y-2 text-sm">
           {fellowship.assignments.map((a) => (
             <li key={a.title} className="flex items-center gap-3">
-              {a.done ? <CheckCircle2 className="h-4 w-4 text-hot" /> : <Circle className="h-4 w-4 text-navy/30" />}
+              {a.done ? <CheckCircle2 className="h-4 w-4 text-berry" /> : <Circle className="h-4 w-4 text-navy/30" />}
               <span className={a.done ? "text-navy/50 line-through" : "text-navy"}>{a.title}</span>
               <span className="ml-auto text-xs text-navy/50">Due {a.due}</span>
             </li>
@@ -78,7 +78,7 @@ function MemberView() {
 
       <Card title="My chapter" icon={Users}>
         <p className="text-sm text-navy/70">Columbia University · 44 members</p>
-        <Link href="/events" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-hot hover:underline">
+        <Link href="/events" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-berry hover:underline">
           <CalendarDays className="h-4 w-4" /> See upcoming chapter events
         </Link>
       </Card>
@@ -100,7 +100,7 @@ function MemberView() {
         <ul className="space-y-2 text-sm">
           {memberResources.map((r) => (
             <li key={r.title} className="flex items-start gap-2">
-              <span className="mt-0.5 rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-hot">{r.tag}</span>
+              <span className="mt-0.5 rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-berry">{r.tag}</span>
               <span className="text-navy">{r.title}</span>
             </li>
           ))}
@@ -115,7 +115,7 @@ function ExecView() {
     <>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {orgStats.map((s) => (
-          <div key={s.label} className="rounded-lg bg-white p-5 text-center shadow-sm">
+          <div key={s.label} className="rounded-lg bg-white p-5 text-center border border-navy/10">
             <div className="font-display text-3xl text-navy">{s.value}</div>
             <div className="mt-1 text-xs uppercase tracking-widest text-navy/60">{s.label}</div>
           </div>
@@ -130,8 +130,8 @@ function ExecView() {
                 <span className="font-semibold text-navy">{e.title}</span>
                 <span className="text-navy/60">{e.chapter} · {e.date}</span>
                 <span className="ml-auto flex gap-2">
-                  <button className="rounded-full bg-hot px-3 py-1 text-xs font-semibold text-white" title="Prototype only">Approve</button>
-                  <button className="rounded-full border border-hot/40 px-3 py-1 text-xs font-semibold text-hot" title="Prototype only">Not for site</button>
+                  <button className="rounded-full bg-hot px-3 py-1 text-xs font-semibold text-navy hover:bg-navy hover:text-white" title="Prototype only">Approve</button>
+                  <button className="rounded-full border border-hot/40 px-3 py-1 text-xs font-semibold text-berry" title="Prototype only">Not for site</button>
                 </span>
               </li>
             ))}
@@ -141,7 +141,7 @@ function ExecView() {
           <ul className="space-y-2 text-sm">
             {execLinks.map((l) => (
               <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noreferrer" className="font-semibold text-hot hover:underline">{l.label} →</a>
+                <a href={l.href} target="_blank" rel="noreferrer" className="font-semibold text-berry hover:underline">{l.label} →</a>
               </li>
             ))}
           </ul>
@@ -171,7 +171,7 @@ function ExecView() {
           </div>
         </Card>
       </div>
-      <h2 className="mt-12 font-display text-2xl text-navy">Member view</h2>
+      <h2 className="mt-12 font-display font-medium text-2xl text-navy">Member view</h2>
       <p className="mt-1 text-sm text-navy/60">Executives also see everything regular members see.</p>
       <div className="mt-6">
         <MemberView />
@@ -203,9 +203,9 @@ export function PortalDashboard() {
     <div className="bg-cream">
       <div className="border-b border-dashed border-hot/40 bg-soft/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-6 py-2 text-xs text-navy/80">
-          <span className="font-semibold uppercase tracking-widest text-hot">Prototype</span>
+          <span className="font-semibold uppercase tracking-widest text-berry">Prototype</span>
           <span>Mock login, no real accounts. Viewing as <strong>{roleLabels[s.role]}</strong>.</span>
-          <button onClick={() => signInAs(isExec ? "demo-member" : "demo-exec")} className="ml-auto inline-flex items-center gap-1 font-semibold text-hot hover:underline">
+          <button onClick={() => signInAs(isExec ? "demo-member" : "demo-exec")} className="ml-auto inline-flex items-center gap-1 font-semibold text-berry hover:underline">
             <ArrowRightLeft className="h-3.5 w-3.5" /> Switch to {isExec ? "Member" : "Executive"} view
           </button>
         </div>
@@ -225,7 +225,7 @@ export function PortalDashboard() {
               signOut();
               router.push("/");
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-hot/40 px-4 py-2 text-sm font-semibold text-hot hover:bg-soft"
+            className="inline-flex items-center gap-2 rounded-full border border-hot/40 px-4 py-2 text-sm font-semibold text-berry hover:bg-soft"
           >
             <LogOut className="h-4 w-4" /> Sign out
           </button>

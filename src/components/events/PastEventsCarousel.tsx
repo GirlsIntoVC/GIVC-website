@@ -107,7 +107,7 @@ export function PastEventsCarousel({ events }: { events: PastEvent[] }) {
                 {e.links.length > 0 && (
                   <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4">
                     {e.links.map((l) => (
-                      <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-hot underline-offset-4 hover:underline">
+                      <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-berry underline-offset-4 hover:underline">
                         {l.label} ↗
                       </a>
                     ))}

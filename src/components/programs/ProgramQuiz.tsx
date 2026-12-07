@@ -207,7 +207,7 @@ export function ProgramQuiz({ large = false }: { large?: boolean }) {
         info && (
           <div className="quiz-step mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr]" aria-live="polite">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hot">{info.persona}</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-berry">{info.persona}</p>
               <p className={`mt-2 font-display text-navy ${large ? "text-4xl sm:text-5xl" : "text-3xl"}`}>
                 {info.name}
                 {result.top === "externship" && <span className="block text-2xl text-navy/70 sm:text-3xl">{result.track} track</span>}
@@ -225,11 +225,11 @@ export function ProgramQuiz({ large = false }: { large?: boolean }) {
               </ul>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href={info.href} className="rounded-full bg-hot px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy">
+                <Link href={info.href} className="rounded-full bg-hot px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-navy">
                   {info.cta}
                 </Link>
                 {result.top !== "community" && (
-                  <Link href="/programs#application-dates" className="text-sm font-semibold text-navy hover:text-hot">
+                  <Link href="/programs#application-dates" className="text-sm font-semibold text-navy hover:text-berry">
                     Application dates →
                   </Link>
                 )}
@@ -263,7 +263,7 @@ export function ProgramQuiz({ large = false }: { large?: boolean }) {
               </div>
               <p className="mt-6 text-sm text-navy/70">
                 Also worth a look:{" "}
-                <Link href={paths[result.second].href} className="font-semibold text-hot hover:underline">
+                <Link href={paths[result.second].href} className="font-semibold text-berry hover:underline">
                   {paths[result.second].name}
                 </Link>
               </p>

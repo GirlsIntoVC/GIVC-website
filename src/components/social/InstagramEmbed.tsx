@@ -40,7 +40,7 @@ export function InstagramEmbed({ url, captioned = false }: { url: string; captio
         {...(captioned ? { "data-instgrm-captioned": "" } : {})}
         style={{ background: "#fff", border: 0, borderRadius: 16, margin: 0, maxWidth: 540, minWidth: 0, width: "100%" }}
       >
-        <a href={url} target="_blank" rel="noopener noreferrer" className="block p-6 text-center text-sm font-semibold text-hot">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="block p-6 text-center text-sm font-semibold text-berry">
           View this post on Instagram
         </a>
       </blockquote>

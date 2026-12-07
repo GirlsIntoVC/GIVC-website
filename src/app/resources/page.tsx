@@ -22,20 +22,20 @@ const quickLinks = [
   { href: "#newsletter", icon: Mail, title: "Newsletter", desc: "Opportunities in your inbox" },
 ];
 
-const pill = "inline-flex items-center justify-center rounded-full border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy transition hover:border-hot hover:text-hot";
+const pill = "inline-flex items-center justify-center rounded-full border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy transition hover:border-hot hover:text-berry";
 
 export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 pb-24 pt-16">
-      <h1 className="ss-rise font-display text-5xl font-semibold leading-none tracking-tight text-navy sm:text-7xl">Resources</h1>
+      <h1 className="ss-rise font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-navy sm:text-7xl">Resources</h1>
 
       {/* Everything reachable from the top of the page */}
       <nav aria-label="Resources" className="mt-8 grid gap-3 sm:grid-cols-3">
         {quickLinks.map((q) => (
           <a key={q.href} href={q.href} className="group flex items-center gap-4 rounded-xl border border-navy/10 bg-white p-5 transition hover:border-hot">
-            <q.icon className="h-6 w-6 shrink-0 text-hot" />
+            <q.icon className="h-6 w-6 shrink-0 text-berry" />
             <span>
-              <span className="block font-semibold text-navy group-hover:text-hot">{q.title}</span>
+              <span className="block font-semibold text-navy group-hover:text-berry">{q.title}</span>
               <span className="block text-sm text-navy/60">{q.desc}</span>
             </span>
           </a>
@@ -45,12 +45,11 @@ export default function ResourcesPage() {
       {/* Guidebook */}
       <section id="guidebook" className="scroll-mt-24 border-t border-navy/10 pt-14 mt-16 grid gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold text-hot">Guidebook</p>
-          <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">The ABCs of Venture Capital</h2>
+          <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">The ABCs of Venture Capital</h2>
           <p className="mt-4 leading-relaxed text-navy/80">
             Our 150-page guide explains venture capital in plain language: the fundamentals, investment strategies, and the wider impact of VC. It includes the reflection prompts and final project used in the Girls Into VC Fellowship.
           </p>
-          <a href="mailto:team@girlsintovc.com?subject=Guidebook%20request" className="mt-8 inline-block rounded-full bg-hot px-7 py-3 text-sm font-semibold text-white transition hover:bg-navy">
+          <a href="mailto:team@girlsintovc.com?subject=Guidebook%20request" className="mt-8 inline-block rounded-full bg-hot px-7 py-3 text-sm font-semibold text-navy transition hover:bg-navy">
             Request the guidebook
           </a>
           <p className="mt-6 max-w-md text-xs leading-relaxed text-navy/55">{guidebookTerms}</p>
@@ -60,7 +59,7 @@ export default function ResourcesPage() {
           <ul className="mt-4 divide-y divide-navy/10">
             {inside.map((i) => (
               <li key={i.title} className="flex items-start gap-4 py-4">
-                <i.icon className="mt-0.5 h-5 w-5 shrink-0 text-hot" />
+                <i.icon className="mt-0.5 h-5 w-5 shrink-0 text-berry" />
                 <div>
                   <div className="font-semibold text-navy">{i.title}</div>
                   <div className="mt-1 text-sm text-navy/70">{i.desc}</div>
@@ -75,8 +74,7 @@ export default function ResourcesPage() {
       <section id="podcast" className="mt-16 scroll-mt-24 border-t border-navy/10 pt-14">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-hot">Podcast</p>
-            <h2 className="ss-rise font-display text-3xl text-navy sm:text-4xl">The Girls Into VC Podcast</h2>
+            <h2 className="ss-rise font-display font-medium text-3xl text-navy sm:text-4xl">The Girls Into VC Podcast</h2>
             <p className="mt-4 leading-relaxed text-navy/80">{podcastBlurb} {podcastHost}</p>
           </div>
           <dl className="flex gap-10">
@@ -97,8 +95,8 @@ export default function ResourcesPage() {
               <img src={latestEpisode.artwork} alt="Girls Into VC Podcast cover art" loading="lazy" className="h-20 w-20 shrink-0 rounded-lg object-cover" />
               <div>
                 <div className="text-xs text-navy/60">{latestEpisode.date}</div>
-                <div className="mt-1 font-semibold leading-snug text-navy group-hover:text-hot">{latestEpisode.title}</div>
-                <div className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-hot">
+                <div className="mt-1 font-semibold leading-snug text-navy group-hover:text-berry">{latestEpisode.title}</div>
+                <div className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-berry">
                   <Play className="h-3.5 w-3.5" /> Listen
                 </div>
               </div>
@@ -126,8 +124,7 @@ export default function ResourcesPage() {
       <section id="newsletter" className="mt-16 scroll-mt-24 rounded-xl bg-soft/60 p-8 sm:p-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-md">
-            <p className="text-sm font-semibold text-hot">Newsletter</p>
-            <h2 className="ss-rise font-display text-3xl text-navy">VC tips and opportunities, in your inbox</h2>
+            <h2 className="ss-rise font-display font-medium text-3xl text-navy">VC tips and opportunities, in your inbox</h2>
             <p className="mt-2 text-navy/75">Internships, events, and resources from the Girls Into VC community.</p>
           </div>
           <NewsletterForm id="resources-newsletter-email" className="w-full" />

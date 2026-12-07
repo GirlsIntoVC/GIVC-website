@@ -31,20 +31,20 @@ export function TeamGrid() {
     <>
       {teamGroups.map((group) => (
         <div key={group} className="mt-14">
-          <h2 className="font-display text-3xl text-navy sm:text-4xl">{group}</h2>
+          <h2 className="font-display font-medium text-3xl text-navy sm:text-4xl">{group}</h2>
           <div className="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-4">
             {team
               .filter((m) => m.group === group)
               .map((m) => (
-                <div key={m.name} className="group relative overflow-hidden rounded-lg bg-white text-left shadow-sm transition-all duration-300">
+                <div key={m.name} className="group relative overflow-hidden rounded-lg bg-white text-left border border-navy/10 transition-all duration-300">
                   <button onClick={() => setSelected(m)} className="block w-full text-left focus:outline-none" aria-label={`Read ${m.name}'s bio`}>
                     <Headshot member={m} className="aspect-square w-full" />
                     <div className="p-4 pr-12">
                       <div className="font-display text-lg text-navy">{m.name}</div>
-                      <div className="text-xs text-hot">{m.title}</div>
+                      <div className="text-xs text-berry">{m.title}</div>
                     </div>
                   </button>
-                  <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className="absolute bottom-4 right-4 text-navy/60 hover:text-hot">
+                  <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className="absolute bottom-4 right-4 text-navy/60 hover:text-berry">
                     <LinkedinIcon className="h-4 w-4" />
                   </a>
                 </div>
@@ -68,9 +68,9 @@ export function TeamGrid() {
             <Headshot member={selected} className="aspect-[4/3] w-full" />
             <div className="p-6">
               <div className="font-display text-2xl text-navy">{selected.name}</div>
-              <div className="text-sm text-hot">{selected.title}</div>
+              <div className="text-sm text-berry">{selected.title}</div>
               <p className="mt-4 text-sm leading-relaxed text-navy/80">{selected.bio}</p>
-              <a href={selected.linkedin} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-hot">
+              <a href={selected.linkedin} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-hot">
                 <LinkedinIcon className="h-4 w-4" /> LinkedIn
               </a>
             </div>

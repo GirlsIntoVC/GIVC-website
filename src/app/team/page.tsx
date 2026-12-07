@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 pb-20 pt-16">
-      <h1 className="ss-rise font-display text-5xl font-semibold leading-none tracking-tight text-navy sm:text-7xl">Our team</h1>
+      <h1 className="ss-rise font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-navy sm:text-7xl">Our team</h1>
       <TeamGrid />
     </section>
   );
